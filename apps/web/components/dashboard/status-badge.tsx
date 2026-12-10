@@ -1,20 +1,7 @@
 import { STATUS_LABEL, type RightsStatus } from "@hourglass/core";
 import { Badge } from "@/components/ui/badge";
+import { STATUS_TONE, TONE_BORDER, TONE_DOT, TONE_SOFT } from "@/components/common/tone";
 import { cn } from "@/lib/utils";
-
-const STYLES: Record<RightsStatus, string> = {
-  ok: "bg-go-soft text-go border-go/30",
-  expiring: "bg-warn-soft text-warn border-warn/30",
-  expired: "bg-stop-soft text-stop border-stop/30",
-  unknown: "bg-muted text-muted-foreground border-border",
-};
-
-const DOT: Record<RightsStatus, string> = {
-  ok: "bg-go",
-  expiring: "bg-warn",
-  expired: "bg-stop",
-  unknown: "bg-muted-foreground",
-};
 
 const BADGE = "gap-1.5 rounded-full px-2.5 text-xs font-medium";
 
@@ -25,13 +12,14 @@ export function StatusBadge({ status, confirmed = true }: { status: RightsStatus
         Unconfirmed
       </Badge>
     );
+  const tone = STATUS_TONE[status];
   return (
-    <Badge variant="outline" className={cn(BADGE, STYLES[status])} data-status={status}>
+    <Badge variant="outline" className={cn(BADGE, TONE_SOFT[tone], TONE_BORDER[tone])} data-status={status}>
       <span className="relative flex size-1.5">
         {status === "expiring" ? (
-          <span className={cn("absolute inline-flex size-full animate-ping rounded-full opacity-70", DOT[status])} />
+          <span className={cn("absolute inline-flex size-full animate-ping rounded-full opacity-70", TONE_DOT[tone])} />
         ) : null}
-        <span className={cn("relative inline-flex size-1.5 rounded-full", DOT[status])} />
+        <span className={cn("relative inline-flex size-1.5 rounded-full", TONE_DOT[tone])} />
       </span>
       {STATUS_LABEL[status]}
     </Badge>

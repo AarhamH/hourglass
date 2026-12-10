@@ -1,18 +1,15 @@
 import Link from "next/link";
-import type { DashboardRow } from "@/lib/dashboard/rows";
-import { SandMeter, remainingShare } from "@/components/dashboard/sand-meter";
+import { NudgeArrow } from "@/components/common/nudge-arrow";
+import { SandMeter } from "@/components/dashboard/sand-meter";
+import { type DatedRow, remainingShare } from "@/lib/dashboard/rows";
+import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
-/** The confirmed term that ends soonest (today or later), if any. */
-export function nextToExpire(rows: DashboardRow[]): DashboardRow | null {
-  return (
-    rows
-      .filter((r) => r.confirmed && r.daysLeft !== null && r.daysLeft >= 0)
-      .sort((a, b) => (a.daysLeft as number) - (b.daysLeft as number))[0] ?? null
-  );
-}
+/** Days left at or below which the next-up card switches to the warning colour. */
+const URGENT_DAYS = 14;
 
-export function NextUp({ row }: { row: DashboardRow | null }) {
+/** Summary card for the confirmed term that ends soonest (see `nextToExpire`). */
+export function NextUp({ row }: { row: DatedRow | null }) {
   if (!row) {
     return (
       <div className="flex w-full max-w-sm items-center gap-4 rounded-xl border bg-card px-5 py-4">
@@ -26,11 +23,11 @@ export function NextUp({ row }: { row: DashboardRow | null }) {
       </div>
     );
   }
-  const days = row.daysLeft as number;
-  const urgent = days <= 14;
+  const days = row.daysLeft;
+  const urgent = days <= URGENT_DAYS;
   return (
     <Link
-      href={`/contracts/${row.contractId}/review`}
+      href={routes.contractReview(row.contractId)}
       className={cn(
         "group relative flex w-full max-w-sm items-center gap-4 overflow-hidden rounded-xl border bg-card px-5 py-4 transition-colors hover:border-foreground/20",
         "before:absolute before:inset-y-0 before:left-0 before:w-1",
@@ -50,15 +47,9 @@ export function NextUp({ row }: { row: DashboardRow | null }) {
           {[row.creatorName, row.usageType].filter(Boolean).join(" · ")}
           {row.endDate ? ` · ends ${row.endDate}` : ""}
         </p>
-        <SandMeter
-          share={remainingShare(row.startDate, row.endDate)}
-          status={row.status}
-          className="mt-2 text-foreground"
-        />
+        <SandMeter share={remainingShare(row.startDate, row.endDate)} status={row.status} className="mt-2 text-foreground" />
       </div>
-      <span aria-hidden className="text-muted-foreground transition-transform duration-200 group-hover:translate-x-1">
-        →
-      </span>
+      <NudgeArrow className="text-muted-foreground" />
     </Link>
   );
 }
