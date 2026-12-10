@@ -5,11 +5,11 @@ import { login, type LoginState } from "./actions";
 
 export function LoginForm({ next }: { next: string }) {
   const [state, action, pending] = useActionState<LoginState, FormData>(login, { ok: false });
-  if (state.ok) return <p>Check your email</p>;
+  if (state.ok) return <p className="text-sm">Check your email for a sign-in link.</p>;
   return (
     <form action={action} className="flex flex-col gap-3">
       <input type="hidden" name="next" value={next} />
-      <label htmlFor="email" className="text-sm font-medium">
+      <label htmlFor="email" className="eyebrow">
         Email
       </label>
       <input
@@ -17,14 +17,14 @@ export function LoginForm({ next }: { next: string }) {
         name="email"
         type="email"
         required
-        className="rounded-md border px-3 py-2"
+        className="h-10 rounded-md border border-input bg-card px-3 outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
       />
       {state.error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-destructive">
           {state.error}
         </p>
       )}
-      <button type="submit" disabled={pending} className="rounded-md bg-black px-3 py-2 text-white">
+      <button type="submit" disabled={pending} className="h-10 rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground hover:bg-primary/90">
         Send magic link
       </button>
     </form>

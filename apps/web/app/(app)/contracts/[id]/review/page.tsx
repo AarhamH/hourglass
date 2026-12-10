@@ -5,6 +5,7 @@ import { LegalNotice } from "@/components/legal-notice";
 import { Button } from "@/components/ui/button";
 import { TermReviewForm } from "@/components/contracts/term-review-form";
 import { confirmAllUnchangedAction } from "./actions";
+import { cn } from "@/lib/utils";
 
 export default async function ReviewPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -41,12 +42,12 @@ export default async function ReviewPage({ params }: { params: Promise<{ id: str
   return (
     <div className="flex flex-col gap-6">
       <LegalNotice />
-      <div className="flex items-center justify-between">
+      <div className="rise flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold">Review terms</h1>
-          <p className="text-muted-foreground text-sm">
+          <h1 className="text-5xl">Review terms</h1>
+          <p className="mt-2 text-muted-foreground">
             {contract.file_name}
-            {creator ? ` - ${creator.name}${creator.handle ? ` (${creator.handle})` : ""}` : ""}
+            {creator ? ` · ${creator.name}${creator.handle ? ` ${creator.handle}` : ""}` : ""}
           </p>
         </div>
         {unconfirmed > 0 ? (
@@ -58,9 +59,24 @@ export default async function ReviewPage({ params }: { params: Promise<{ id: str
           </form>
         ) : null}
       </div>
-      {(terms ?? []).map((t) => (
+      {(terms ?? []).length > 0 ? (
+        <div className="rise flex items-center gap-4" style={{ "--i": 1 } as React.CSSProperties}>
+          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
+            <div
+              className={cn("meter-fill h-full rounded-full", unconfirmed === 0 ? "bg-go" : "bg-iris")}
+              style={{ width: `${(((terms ?? []).length - unconfirmed) / (terms ?? []).length) * 100}%` }}
+            />
+          </div>
+          <p className="shrink-0 text-sm text-muted-foreground tabular-nums">
+            {(terms ?? []).length - unconfirmed} of {(terms ?? []).length} confirmed
+          </p>
+        </div>
+      ) : null}
+      {(terms ?? []).map((t, i) => (
         <TermReviewForm
           key={t.id}
+          index={i}
+          total={(terms ?? []).length}
           term={t}
           assets={assets ?? []}
           confirmedByEmail={t.confirmed_by ? (emailById.get(t.confirmed_by) ?? null) : null}
