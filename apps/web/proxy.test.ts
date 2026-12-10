@@ -18,6 +18,12 @@ describe("proxy", () => {
     expect(res.headers.get("location")).toBe("http://localhost:3000/login?next=%2Fcontracts%2Fabc%2Freview%3Fx%3D1");
   });
 
+  it("protects /ads", async () => {
+    updateSession.mockResolvedValue({ response: NextResponse.next(), user: null });
+    const res = await proxy(req("/ads"));
+    expect(res.headers.get("location")).toBe("http://localhost:3000/login?next=%2Fads");
+  });
+
   it("passes signed-in requests through with the refreshed session response", async () => {
     const response = NextResponse.next();
     updateSession.mockResolvedValue({ response, user: { id: "u1" } });
@@ -25,6 +31,6 @@ describe("proxy", () => {
   });
 
   it("only guards the signed-in app routes", () => {
-    expect(config.matcher).toEqual(["/dashboard/:path*", "/contracts/:path*"]);
+    expect(config.matcher).toEqual(["/dashboard/:path*", "/contracts/:path*", "/ads/:path*"]);
   });
 });

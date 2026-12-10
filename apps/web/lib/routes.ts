@@ -5,8 +5,10 @@ export const routes = {
   dashboard: "/dashboard",
   contracts: "/contracts",
   newContract: "/contracts/new",
+  ads: "/ads",
   signOut: "/auth/signout",
   authCallback: "/auth/callback",
+  adDetail: (id: string): string => `/ads/${id}`,
   contractReview: (contractId: string): string => `/contracts/${contractId}/review`,
   contractsWithError: (message: string): string => `/contracts?error=${encodeURIComponent(message)}`,
 } as const;
