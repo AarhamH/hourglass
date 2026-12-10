@@ -19,7 +19,7 @@ export async function createClient(): Promise<Db> {
             cookieStore.set(name, value, options);
           });
         } catch {
-          // called from a Server Component; middleware refreshes the session
+          // called from a Server Component; the proxy (proxy.ts) refreshes the session
         }
       },
     },

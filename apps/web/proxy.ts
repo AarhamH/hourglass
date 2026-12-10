@@ -1,8 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { routes } from "@/lib/routes";
-import { updateSession } from "@/lib/supabase/middleware";
+import { updateSession } from "@/lib/supabase/proxy";
 
-export async function middleware(request: NextRequest) {
+/** Refreshes the Supabase session and sends signed-out visitors of app routes to login. */
+export async function proxy(request: NextRequest): Promise<NextResponse> {
   const { response, user } = await updateSession(request);
   if (!user) {
     const url = request.nextUrl.clone();
