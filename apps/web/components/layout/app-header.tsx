@@ -7,6 +7,7 @@ import { routes } from "@/lib/routes";
 const NAV = [
   { href: routes.dashboard, label: "Dashboard" },
   { href: routes.contracts, label: "Contracts" },
+  { href: routes.ads, label: "Ads" },
 ] as const;
 
 /** Sticky top bar for signed-in pages: logo, primary nav, account and sign-out. */
