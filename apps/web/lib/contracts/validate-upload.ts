@@ -1,5 +1,8 @@
 export const MAX_CONTRACT_BYTES = 20 * 1024 * 1024;
 
+/** Form field the upload form sends the PDF in. */
+export const CONTRACT_FILE_FIELD = "file";
+
 export type ValidateResult = { ok: true } | { ok: false; error: string };
 
 export function validateContractFile(file: {
