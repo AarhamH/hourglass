@@ -13,12 +13,12 @@ const SYSTEM_PROMPT =
   "source_quote copied exactly from the document and the 1-based source_page where it appears. " +
   "Use null for values the document does not state; never guess.";
 
-export interface AnthropicExtractorOptions {
+export type AnthropicExtractorOptions = {
   apiKey: string;
   model: string;
   fetch?: typeof fetch;
   baseUrl?: string;
-}
+};
 
 export class AnthropicExtractor implements Extractor {
   private readonly apiKey: string;
@@ -80,7 +80,7 @@ export class AnthropicExtractor implements Extractor {
     }
 
     const data = (await res.json()) as {
-      content?: Array<{ type: string; name?: string; input?: unknown }>;
+      content?: { type: string; name?: string; input?: unknown }[];
     };
     const block = data.content?.find((b) => b.type === "tool_use" && b.name === TOOL_NAME);
     if (!block) {
