@@ -18,16 +18,19 @@ export type Database = {
           id: string
           created_at: string
           name: string
+          slack_webhook_url: string | null
         }
         Insert: {
           id?: string
           created_at?: string
           name: string
+          slack_webhook_url?: string | null
         }
         Update: {
           id?: string
           created_at?: string
           name?: string
+          slack_webhook_url?: string | null
         }
         Relationships: []
       }
@@ -65,6 +68,7 @@ export type Database = {
           org_id: string
           name: string
           handle: string | null
+          email: string | null
         }
         Insert: {
           id?: string
@@ -72,6 +76,7 @@ export type Database = {
           org_id: string
           name: string
           handle?: string | null
+          email?: string | null
         }
         Update: {
           id?: string
@@ -79,6 +84,7 @@ export type Database = {
           org_id?: string
           name?: string
           handle?: string | null
+          email?: string | null
         }
         Relationships: []
       }
@@ -259,6 +265,114 @@ export type Database = {
           entity_id?: string | null
           before?: Json | null
           after?: Json | null
+        }
+        Relationships: []
+      }
+      ads: {
+        Row: {
+          id: string
+          created_at: string
+          org_id: string
+          platform: string
+          ad_id: string
+          creative_id: string | null
+          partnership_handle: string | null
+          name: string | null
+          status: string
+          created_by: string | null
+        }
+        Insert: {
+          id?: string
+          created_at?: string
+          org_id: string
+          platform?: string
+          ad_id: string
+          creative_id?: string | null
+          partnership_handle?: string | null
+          name?: string | null
+          status?: string
+          created_by?: string | null
+        }
+        Update: {
+          id?: string
+          created_at?: string
+          org_id?: string
+          platform?: string
+          ad_id?: string
+          creative_id?: string | null
+          partnership_handle?: string | null
+          name?: string | null
+          status?: string
+          created_by?: string | null
+        }
+        Relationships: []
+      }
+      ad_asset_links: {
+        Row: {
+          id: string
+          created_at: string
+          org_id: string
+          ad_id: string
+          asset_id: string
+          match_method: string
+          confidence: number
+          linked_by: string | null
+        }
+        Insert: {
+          id?: string
+          created_at?: string
+          org_id: string
+          ad_id: string
+          asset_id: string
+          match_method: string
+          confidence: number
+          linked_by?: string | null
+        }
+        Update: {
+          id?: string
+          created_at?: string
+          org_id?: string
+          ad_id?: string
+          asset_id?: string
+          match_method?: string
+          confidence?: number
+          linked_by?: string | null
+        }
+        Relationships: []
+      }
+      subscriptions: {
+        Row: {
+          id: string
+          created_at: string
+          updated_at: string
+          org_id: string
+          stripe_customer_id: string
+          stripe_subscription_id: string | null
+          plan: string
+          status: string
+          current_period_end: string | null
+        }
+        Insert: {
+          id?: string
+          created_at?: string
+          updated_at?: string
+          org_id: string
+          stripe_customer_id: string
+          stripe_subscription_id?: string | null
+          plan: string
+          status: string
+          current_period_end?: string | null
+        }
+        Update: {
+          id?: string
+          created_at?: string
+          updated_at?: string
+          org_id?: string
+          stripe_customer_id?: string
+          stripe_subscription_id?: string | null
+          plan?: string
+          status?: string
+          current_period_end?: string | null
         }
         Relationships: []
       }

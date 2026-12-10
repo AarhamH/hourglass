@@ -18,7 +18,7 @@ const tables = [...sql.matchAll(/create table (?:if not exists )?public\.(\w+)\s
 
 describe("migrations", () => {
   it("finds tables", () => {
-    expect(tables.length).toBeGreaterThanOrEqual(8);
+    expect(tables.length).toBeGreaterThanOrEqual(11);
   });
 
   for (const { name, body } of tables) {
@@ -36,6 +36,26 @@ describe("migrations", () => {
       });
     });
   }
+
+  it("ads is unique per org and ad_id", () => {
+    expect(tables.find((t) => t.name === "ads")?.body).toMatch(/unique\s*\(org_id,\s*ad_id\)/i);
+  });
+
+  it("ad_asset_links match_method allows the linking methods", () => {
+    const body = tables.find((t) => t.name === "ad_asset_links")?.body ?? "";
+    for (const m of ["handle", "ad_id", "creative_id", "manual"]) {
+      expect(body).toContain(`'${m}'`);
+    }
+  });
+
+  it("subscriptions is read-only for members", () => {
+    expect(sql).toMatch(/create policy \w+ on public\.subscriptions for select/i);
+    expect(sql).not.toMatch(/create policy \w+ on public\.subscriptions for (insert|update|delete|all)/i);
+  });
+
+  it("allows expired_running alerts", () => {
+    expect(sql).toContain("'expired_running'");
+  });
 
   it("database.types.ts lists every table", () => {
     const types = readFileSync(join(here, "database.types.ts"), "utf8");
