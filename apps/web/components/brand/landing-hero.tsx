@@ -5,6 +5,7 @@ import { Logo } from "@/components/brand/logo";
 import { SandGlass } from "@/components/brand/sandglass";
 import { DuskScene, EventStack, trackParallax } from "@/components/brand/dusk-scene";
 import { stagger } from "@/components/common/motion";
+import { routes } from "@/lib/routes";
 
 /** Full-bleed dusk hero for the landing page. The front dune melts into the page background. */
 export function LandingHero() {
@@ -29,7 +30,7 @@ export function LandingHero() {
             How it works
           </a>
           <Link
-            href="/login"
+            href={routes.login}
             className="rounded-md border border-white/20 bg-white/10 px-3 py-1.5 font-medium backdrop-blur-md transition-colors hover:bg-white/20"
           >
             Sign in
@@ -65,7 +66,7 @@ export function LandingHero() {
           </p>
           <div className="rise flex flex-wrap items-center gap-4" style={stagger(4)}>
             <Link
-              href="/login"
+              href={routes.login}
               className="group inline-flex h-12 items-center gap-2 rounded-md bg-white px-6 text-sm font-semibold text-[#2a2350] shadow-[0_12px_30px_-12px_rgb(0_0_0/0.6)] transition-transform duration-200 hover:-translate-y-0.5"
             >
               Open your ledger
