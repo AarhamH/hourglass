@@ -11,7 +11,7 @@ import { routes } from "@/lib/routes";
 /** Uploaded contracts with their review progress, newest first. */
 export function ContractsTable({ contracts }: { contracts: ContractListItem[] }) {
   return (
-    <div className="rise overflow-hidden rounded-lg border bg-card" style={stagger(1)}>
+    <div className="rise overflow-hidden surface" style={stagger(1)}>
       <Table>
         <TableHeader>
           <TableRow>

@@ -20,7 +20,7 @@ export function SlackWebhookForm({ plan, initialUrl, action }: SlackWebhookFormP
   const [state, formAction] = useActionState(action, INITIAL_SETTINGS_STATE);
   const allowed = planAllows(plan, "slack");
   return (
-    <form action={formAction} className="flex flex-col gap-3 rounded-lg border bg-card p-4">
+    <form action={formAction} className="flex flex-col gap-3 surface p-5">
       <FormField htmlFor="slackWebhookUrl" label="Slack webhook URL">
         <Input
           id="slackWebhookUrl"

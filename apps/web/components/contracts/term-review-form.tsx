@@ -34,7 +34,7 @@ export function TermReviewForm({ term, assets, action, index = 0, total = 1 }: T
       action={action}
       style={stagger(index + 2)}
       className={cn(
-        "relative rise overflow-hidden rounded-xl border bg-card",
+        "relative rise overflow-hidden surface",
         "before:absolute before:inset-y-0 before:left-0 before:w-1",
         confirmed ? "before:bg-go" : "before:bg-sand",
       )}

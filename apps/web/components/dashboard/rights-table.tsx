@@ -115,7 +115,7 @@ export function RightsTable({ rows, counts }: { rows: DashboardRow[]; counts: St
           </kbd>
         </div>
       </div>
-      <div className="rise overflow-hidden rounded-lg border bg-card" style={stagger(3)}>
+      <div className="rise overflow-hidden surface" style={stagger(3)}>
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((hg) => (

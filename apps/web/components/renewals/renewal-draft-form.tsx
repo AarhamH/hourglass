@@ -94,7 +94,7 @@ export function RenewalDraftForm({ fixed, creatorEmail, feeBasis }: RenewalDraft
         <section className="flex flex-col gap-3">
           <p className="font-display text-3xl font-semibold">{formatUsd(result.draft.priceCents)}</p>
           <p className="text-sm font-medium">{result.draft.subject}</p>
-          <pre className="rounded-lg border bg-card p-4 font-sans text-sm whitespace-pre-wrap">{result.draft.body}</pre>
+          <pre className="surface p-4 font-sans text-sm whitespace-pre-wrap">{result.draft.body}</pre>
           <div className="flex flex-wrap gap-3">
             <Button type="button" onClick={() => void copy(`${result.draft.subject}\n\n${result.draft.body}`)}>
               {copied ? "Copied" : "Copy email"}

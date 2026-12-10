@@ -36,10 +36,7 @@ export function DashboardScreen({ rows, orgName, dateLabel }: DashboardScreenPro
         actions={hasRows ? <NextUp row={nextToExpire(rows)} /> : null}
       />
       {hasRows ? (
-        <section
-          className="rise rounded-xl border bg-card px-6 pt-5 pb-4 shadow-[0_1px_2px_rgb(36_34_58/0.05),0_12px_32px_-16px_rgb(36_34_58/0.12)]"
-          style={stagger(1)}
-        >
+        <section className="rise surface px-6 pt-5 pb-4" style={stagger(1)}>
           <div className="mb-2 flex items-baseline justify-between">
             <h2 className="text-base tracking-tight">Licence end dates</h2>
             <p className="text-xs text-muted-foreground">Last two weeks and the next 90 days</p>

@@ -26,7 +26,7 @@ export function StatusFilterBar({
     <div
       role="radiogroup"
       aria-label="Filter by status"
-      className="flex max-w-full gap-1 overflow-x-auto rounded-lg border bg-card p-1"
+      className="flex max-w-full gap-1 overflow-x-auto rounded-xl border border-border/70 bg-secondary/50 p-1"
     >
       {FILTERS.filter((f) => f.key !== "unconfirmed" || counts.unconfirmed > 0).map((f) => {
         const active = value === f.key;
@@ -38,10 +38,10 @@ export function StatusFilterBar({
             aria-checked={active}
             onClick={() => onChange(f.key)}
             className={cn(
-              "flex shrink-0 items-center gap-2 rounded-md px-3 py-1.5 text-sm whitespace-nowrap transition-colors duration-200",
+              "flex shrink-0 items-center gap-2 rounded-lg px-3 py-1.5 text-sm whitespace-nowrap transition-[background-color,color,box-shadow,scale] duration-150 ease-[var(--ease-snap)] active:scale-[0.96]",
               active
-                ? "bg-primary text-primary-foreground shadow-sm"
-                : "text-muted-foreground hover:bg-accent hover:text-foreground",
+                ? "bg-primary text-primary-foreground shadow-[0_4px_12px_-4px_rgb(79_85_160/0.6)]"
+                : "text-muted-foreground hover:bg-card hover:text-foreground hover:shadow-xs",
             )}
           >
             {f.dot ? <span className={cn("size-1.5 rounded-full", f.dot, active && "ring-2 ring-white/40")} /> : null}

@@ -23,7 +23,7 @@ export function AdLinksList({
 }) {
   if (links.length === 0) return <p className="text-sm text-muted-foreground">Not linked to any asset yet.</p>;
   return (
-    <ul className="divide-y rounded-lg border bg-card">
+    <ul className="divide-y divide-border/70 surface">
       {links.map((link) => (
         <li key={link.assetId} className="flex flex-wrap items-center justify-between gap-3 p-4">
           <div className="space-y-1">

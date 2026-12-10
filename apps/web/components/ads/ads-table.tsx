@@ -9,7 +9,7 @@ import { routes } from "@/lib/routes";
 /** Tracked ads, newest first. Each row opens the ad's detail page. */
 export function AdsTable({ ads }: { ads: AdListItem[] }) {
   return (
-    <div className="rise overflow-hidden rounded-lg border bg-card" style={stagger(1)}>
+    <div className="rise overflow-hidden surface" style={stagger(1)}>
       <Table>
         <TableHeader>
           <TableRow>
