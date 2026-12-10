@@ -15,7 +15,21 @@ export function fakeSupabase(results: Record<string, Result[]>) {
     calls.push(call);
     const queue = results[table] ?? [];
     const builder: Record<string, unknown> = {};
-    for (const op of ["select", "eq", "is", "order", "limit", "insert", "update", "upsert", "maybeSingle", "single"]) {
+    for (const op of [
+      "select",
+      "eq",
+      "is",
+      "order",
+      "limit",
+      "insert",
+      "update",
+      "upsert",
+      "delete",
+      "not",
+      "in",
+      "maybeSingle",
+      "single",
+    ]) {
       builder[op] = (...args: unknown[]) => {
         call.ops.push([op, args]);
         return builder;

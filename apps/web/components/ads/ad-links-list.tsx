@@ -1,0 +1,50 @@
+import { Pill } from "@/components/common/pill";
+import { STATUS_TONE } from "@/components/common/tone";
+import { Button } from "@/components/ui/button";
+import type { AdLink } from "@/lib/data/ad-detail";
+import type { FormAction } from "@/lib/forms";
+
+const METHOD_LABEL: Record<AdLink["method"], string> = {
+  handle: "Handle",
+  ad_id: "Ad ID",
+  creative_id: "Creative ID",
+  manual: "Manual",
+};
+
+/** Assets an ad is linked to, with how each link was made and an unlink button. */
+export function AdLinksList({
+  adId,
+  links,
+  unlinkAction,
+}: {
+  adId: string;
+  links: AdLink[];
+  unlinkAction: FormAction;
+}) {
+  if (links.length === 0) return <p className="text-sm text-muted-foreground">Not linked to any asset yet.</p>;
+  return (
+    <ul className="divide-y rounded-lg border bg-card">
+      {links.map((link) => (
+        <li key={link.assetId} className="flex flex-wrap items-center justify-between gap-3 p-4">
+          <div className="space-y-1">
+            <p className="font-medium">{link.assetName}</p>
+            <p className="text-xs text-muted-foreground">
+              {link.creatorName ?? "No creator"} · {METHOD_LABEL[link.method]} · {Math.round(link.confidence * 100)}%
+              match · term ends {link.termEnd ?? "unknown"}
+            </p>
+          </div>
+          <div className="flex items-center gap-3">
+            <Pill tone={STATUS_TONE[link.status]}>{link.status}</Pill>
+            <form action={unlinkAction}>
+              <input type="hidden" name="adId" value={adId} />
+              <input type="hidden" name="assetId" value={link.assetId} />
+              <Button type="submit" variant="outline" size="sm">
+                Unlink
+              </Button>
+            </form>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
