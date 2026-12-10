@@ -52,7 +52,7 @@ export function Stars({ count = 46, seed = 20261210, maxY = 55 }: { count?: numb
               height: `${s.size}px`,
               "--t": `${s.t}s`,
               "--d": `${s.d}s`,
-            } as React.CSSProperties
+            }
           }
         />
       ))}
@@ -74,7 +74,7 @@ export function ShootingStars() {
           key={i}
           aria-hidden
           className="shooting-star absolute h-px w-40 bg-gradient-to-r from-white via-white/40 to-transparent"
-          style={{ top: s.top, left: s.left, animationDelay: s.delay, animationDuration: s.dur } as React.CSSProperties}
+          style={{ top: s.top, left: s.left, animationDelay: s.delay, animationDuration: s.dur }}
         />
       ))}
     </>
