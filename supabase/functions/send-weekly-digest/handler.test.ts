@@ -91,9 +91,10 @@ describe("runDigest", () => {
       { id: "s", plan: "starter", slack: hook, terms: t, to: ["s@x"] },
       { id: "g", plan: "growth", slack: hook + "g", terms: t, to: ["g@x"] },
       { id: "n", plan: "agency", slack: null, terms: t, to: ["n@x"] },
+      { id: "a", plan: "agency", slack: hook + "a", terms: t, to: ["a@x"] },
     ]);
     await f.run();
-    expect(f.slacks).toEqual([hook + "g"]);
+    expect(f.slacks).toEqual([hook + "g", hook + "a"]);
   });
 
   it("counts a mailer failure and continues", async () => {
