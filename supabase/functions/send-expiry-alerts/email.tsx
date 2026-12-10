@@ -2,8 +2,11 @@ import { Body, Button, Container, Head, Heading, Html, Text } from "@react-email
 import { render } from "@react-email/render";
 import type { AlertKind } from "@hourglass/core";
 
+export type EmailAlertKind = AlertKind | "expired_running";
+
 export type ExpiryAlertProps = {
-  kind: AlertKind;
+  kind: EmailAlertKind;
+  adCount?: number;
   assetName: string;
   creatorName: string;
   endDate: string;
@@ -13,12 +16,17 @@ export type ExpiryAlertProps = {
 
 export const NOT_LEGAL_ADVICE = "Not legal advice. Always check the original contract.";
 
-export function expirySubject(kind: AlertKind, assetName: string, daysLeft: number): string {
+export function expirySubject(kind: EmailAlertKind, assetName: string, daysLeft: number): string {
+  if (kind === "expired_running") return `Expired and still running: ${assetName}`;
   if (kind === "expired") return `Usage rights for ${assetName} have expired`;
   return `Usage rights for ${assetName} expire in ${daysLeft} ${daysLeft === 1 ? "day" : "days"}`;
 }
 
 function headline(p: ExpiryAlertProps): string {
+  if (p.kind === "expired_running") {
+    const n = p.adCount ?? 0;
+    return `Rights for ${p.assetName} by ${p.creatorName} expired on ${p.endDate}, but ${n} active ${n === 1 ? "ad uses" : "ads use"} this asset. Pause the ${n === 1 ? "ad" : "ads"} or renew the rights.`;
+  }
   return p.kind === "expired"
     ? `Rights for ${p.assetName} by ${p.creatorName} expired on ${p.endDate}.`
     : `Rights for ${p.assetName} by ${p.creatorName} end on ${p.endDate}.`;
