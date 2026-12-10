@@ -36,8 +36,10 @@ describe("uploadContract", () => {
         { data: null, error: null },
         { data: null, error: null },
       ],
+      subscriptions: [{ data: null, error: null }],
+      assets: [{ data: null, error: null, count: 0 }],
     });
-    extract.mockReset().mockResolvedValue({});
+    extract.mockReset().mockResolvedValue({ assets: [{ name: "a" }] });
     persistExtraction.mockReset().mockResolvedValue(undefined);
   });
 
@@ -61,5 +63,32 @@ describe("uploadContract", () => {
     extract.mockRejectedValue(new Error("model down"));
     await expect(uploadContract(form(pdfFile()))).rejects.toThrow(/Term%20extraction%20failed/);
     expect(db.calls[1]?.ops[0]).toEqual(["update", [{ extraction_status: "failed" }]]);
+  });
+
+  const withAssets = (count: number) => {
+    db = fakeSupabase({
+      contracts: [
+        { data: null, error: null },
+        { data: null, error: null },
+      ],
+      subscriptions: [{ data: null, error: null }],
+      assets: [{ data: null, error: null, count }],
+    });
+  };
+
+  it("rejects and cleans up when new assets exceed the plan limit", async () => {
+    withAssets(9);
+    extract.mockResolvedValue({ assets: [{ name: "a" }, { name: "b" }, { name: "b" }] });
+    const remove = vi.spyOn(db.storageApi, "remove");
+    await expect(uploadContract(form(pdfFile()))).rejects.toThrow(/REDIRECT \/contracts\?error=Your%20Free%20plan/);
+    expect(persistExtraction).not.toHaveBeenCalled();
+    expect(remove).toHaveBeenCalledOnce();
+    expect(db.calls.some((c) => c.table === "contracts" && c.ops[0]?.[0] === "delete")).toBe(true);
+  });
+
+  it("allows an upload that lands exactly on the limit", async () => {
+    withAssets(9);
+    await expect(uploadContract(form(pdfFile()))).rejects.toThrow(/review/);
+    expect(persistExtraction).toHaveBeenCalledOnce();
   });
 });

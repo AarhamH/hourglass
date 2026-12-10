@@ -2,7 +2,9 @@
 
 import { randomUUID } from "node:crypto";
 import { redirect } from "next/navigation";
+import { checkAssetLimit, countOrgAssets } from "@/lib/billing/limits";
 import { persistExtraction, supabaseExtractionDb } from "@/lib/contracts/persist-extraction";
+import { loadOrgPlan } from "@/lib/data/plan";
 import { CONTRACT_FILE_FIELD, validateContractFile } from "@/lib/contracts/validate-upload";
 import { getExtractor } from "@/lib/extraction";
 import { formFile } from "@/lib/forms";
@@ -49,12 +51,26 @@ export async function uploadContract(formData: FormData): Promise<void> {
     fail("Could not save contract.");
   }
 
+  let limitMessage: string | null = null;
   try {
     const extraction = await getExtractor().extract({ pdf: bytes, fileName: file.name });
-    await persistExtraction(supabaseExtractionDb(supabase), { orgId, contractId, extraction });
+    const session = { supabase, orgId };
+    const { plan } = await loadOrgPlan(session);
+    const adding = new Set(extraction.assets.map((a) => a.name)).size;
+    const limit = checkAssetLimit({ plan, currentCount: await countOrgAssets(session), adding });
+    if (limit.ok) {
+      await persistExtraction(supabaseExtractionDb(supabase), { orgId, contractId, extraction });
+    } else {
+      limitMessage = limit.message;
+    }
   } catch {
     await supabase.from("contracts").update({ extraction_status: "failed" }).eq("id", contractId);
     fail("Term extraction failed. The file was saved.");
+  }
+  if (limitMessage) {
+    await supabase.from("contracts").delete().eq("id", contractId);
+    await supabase.storage.from(STORAGE_BUCKET).remove([storagePath]);
+    fail(limitMessage);
   }
   redirect(routes.contractReview(contractId));
 }
