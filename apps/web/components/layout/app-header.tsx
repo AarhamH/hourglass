@@ -8,6 +8,7 @@ const NAV = [
   { href: routes.dashboard, label: "Dashboard" },
   { href: routes.contracts, label: "Contracts" },
   { href: routes.ads, label: "Ads" },
+  { href: routes.settings, label: "Settings" },
 ] as const;
 
 /** Sticky top bar for signed-in pages: logo, primary nav, account and sign-out. */
