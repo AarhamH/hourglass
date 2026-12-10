@@ -29,7 +29,11 @@ describe("buildContractList", () => {
   });
 
   it("counts terms and derives the review status", () => {
-    expect(list[0]).toMatchObject({ termCount: 2, unconfirmedCount: 1, review: { label: "1 of 2 to review", tone: "iris" } });
+    expect(list[0]).toMatchObject({
+      termCount: 2,
+      unconfirmedCount: 1,
+      review: { label: "1 of 2 to review", tone: "iris" },
+    });
     expect(list[1]?.review).toEqual({ label: "Reading", tone: "warn" });
     expect(list[2]?.review).toEqual({ label: "All confirmed", tone: "go" });
   });
@@ -40,8 +44,8 @@ describe("buildContractList", () => {
   });
 
   it("rejects an extraction status the database would not allow", () => {
-    expect(() =>
-      buildContractList({ contracts: [contract("x", "weird")], creators: [], terms: [] }),
-    ).toThrow(/extraction_status/);
+    expect(() => buildContractList({ contracts: [contract("x", "weird")], creators: [], terms: [] })).toThrow(
+      /extraction_status/,
+    );
   });
 });

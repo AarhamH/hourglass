@@ -36,7 +36,7 @@ export function SandMeter({
       {Array.from({ length: GRAINS }, (_, i) => (
         <span
           key={i}
-          className={cn("rise size-1.5 rounded-full", i < filled ? fillFor(status) : "bg-current opacity-15")}
+          className={cn("size-1.5 rise rounded-full", i < filled ? fillFor(status) : "bg-current opacity-15")}
           style={stagger(index + i * 0.4)}
         />
       ))}

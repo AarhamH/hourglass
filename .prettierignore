@@ -1,0 +1,14 @@
+# Generated or vendored: keep identical to their upstream tools' output.
+**/generated/**
+apps/web/lib/db/database.types.ts
+apps/web/components/ui/**
+apps/web/next-env.d.ts
+pnpm-lock.yaml
+# Prose is hand-written; keep formatting to code and config.
+**/*.md
+# Build output and local state
+**/.next/**
+**/dist/**
+**/.turbo/**
+.claude/
+supabase/.temp/

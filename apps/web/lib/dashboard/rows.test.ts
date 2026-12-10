@@ -1,12 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  buildDashboardRows,
-  compareDefault,
-  matchesStatus,
-  matchesText,
-  summarize,
-  type TermInput,
-} from "./rows";
+import { buildDashboardRows, compareDefault, matchesStatus, matchesText, summarize, type TermInput } from "./rows";
 
 const today = "2026-06-15";
 const assets = [

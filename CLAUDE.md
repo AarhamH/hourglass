@@ -13,6 +13,7 @@ Run from the repo root. These exist once the scaffold task has landed:
 - `pnpm install --frozen-lockfile`
 - `pnpm turbo run lint typecheck test`. Use quiet output and show failures only, e.g. `... 2>&1 | tail -n 40`
 - `pnpm turbo run build`
+- `pnpm format` before committing. CI runs `pnpm format:check`. Prettier sorts Tailwind classes, including inside `cn()` and `cva()`.
 
 ## Web app structure (`apps/web`), enforced by `eslint.config.mjs`
 - `app/`: routes only. A `page.tsx` calls `getSession()` (`lib/session.ts`), loads data via `lib/data/*`, and renders one `components/screens/*` component. Server actions live next to their route and reach components as props (type `FormAction` / `FormStateAction` from `lib/forms.ts`).

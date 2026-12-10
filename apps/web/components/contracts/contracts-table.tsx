@@ -24,7 +24,7 @@ export function ContractsTable({ contracts }: { contracts: ContractListItem[] })
         </TableHeader>
         <TableBody>
           {contracts.map((c, i) => (
-            <TableRow key={c.id} className="rise group" style={stagger(Math.min(i + 2, 14))}>
+            <TableRow key={c.id} className="group rise" style={stagger(Math.min(i + 2, 14))}>
               <TableCell className="font-medium">
                 <span className="inline-flex items-center gap-2">
                   <FileBadge size="sm" />

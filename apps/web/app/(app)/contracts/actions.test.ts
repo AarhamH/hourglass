@@ -31,7 +31,12 @@ const pdfFile = () => new File([PDF], "deal.pdf", { type: "application/pdf" });
 
 describe("uploadContract", () => {
   beforeEach(() => {
-    db = fakeSupabase({ contracts: [{ data: null, error: null }, { data: null, error: null }] });
+    db = fakeSupabase({
+      contracts: [
+        { data: null, error: null },
+        { data: null, error: null },
+      ],
+    });
     extract.mockReset().mockResolvedValue({});
     persistExtraction.mockReset().mockResolvedValue(undefined);
   });

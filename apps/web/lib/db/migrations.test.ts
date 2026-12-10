@@ -11,9 +11,10 @@ const sql = readdirSync(dir)
   .map((f) => readFileSync(join(dir, f), "utf8"))
   .join("\n");
 
-const tables = [
-  ...sql.matchAll(/create table (?:if not exists )?public\.(\w+)\s*\(([\s\S]*?)\n\);/gi),
-].map((m) => ({ name: m[1]!, body: m[2]! }));
+const tables = [...sql.matchAll(/create table (?:if not exists )?public\.(\w+)\s*\(([\s\S]*?)\n\);/gi)].map((m) => ({
+  name: m[1]!,
+  body: m[2]!,
+}));
 
 describe("migrations", () => {
   it("finds tables", () => {
@@ -28,9 +29,7 @@ describe("migrations", () => {
         });
       }
       it("enables row level security", () => {
-        expect(sql).toMatch(
-          new RegExp(`alter table (?:only )?public\\.${name} enable row level security`, "i"),
-        );
+        expect(sql).toMatch(new RegExp(`alter table (?:only )?public\\.${name} enable row level security`, "i"));
       });
       it("has at least one policy", () => {
         expect(sql).toMatch(new RegExp(`create policy \\w+ on public\\.${name}\\b`, "i"));

@@ -103,11 +103,22 @@ export async function loadContractReview(
 
 export type UnconfirmedTerm = Pick<
   Row<"rights_terms">,
-  "id" | "asset_id" | "usage_type" | "channels" | "start_date" | "end_date" | "exclusivity" | "exclusivity_scope" | "fee_basis"
+  | "id"
+  | "asset_id"
+  | "usage_type"
+  | "channels"
+  | "start_date"
+  | "end_date"
+  | "exclusivity"
+  | "exclusivity_scope"
+  | "fee_basis"
 >;
 
 /** Unconfirmed terms of a contract, with exactly the fields `confirmTerm` accepts as edits. */
-export async function listUnconfirmedTerms({ supabase, orgId }: Session, contractId: string): Promise<UnconfirmedTerm[]> {
+export async function listUnconfirmedTerms(
+  { supabase, orgId }: Session,
+  contractId: string,
+): Promise<UnconfirmedTerm[]> {
   return unwrap(
     await supabase
       .from("rights_terms")

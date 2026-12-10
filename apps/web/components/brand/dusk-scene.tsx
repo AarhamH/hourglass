@@ -44,16 +44,14 @@ export function Stars({ count = 46, seed = 20261210, maxY = 55 }: { count?: numb
           key={i}
           aria-hidden
           className="star absolute rounded-full bg-white"
-          style={
-            {
-              left: `${s.x}%`,
-              top: `${s.y}%`,
-              width: `${s.size}px`,
-              height: `${s.size}px`,
-              "--t": `${s.t}s`,
-              "--d": `${s.d}s`,
-            }
-          }
+          style={{
+            left: `${s.x}%`,
+            top: `${s.y}%`,
+            width: `${s.size}px`,
+            height: `${s.size}px`,
+            "--t": `${s.t}s`,
+            "--d": `${s.d}s`,
+          }}
         />
       ))}
     </>
@@ -131,47 +129,60 @@ export function DuskScene({
       </div>
       {shooting ? <ShootingStars /> : null}
       {sun ? (
-      <div className={cn("absolute", sunClassName)} style={depth(-8 * parallax, -5 * parallax)}>
-        <div className="sun-rise relative size-full">
-          <div className="absolute -inset-24 rounded-full bg-[radial-gradient(circle,rgb(255_190_130/0.45),transparent_62%)]" />
-          <div className="absolute inset-0 rounded-full bg-[linear-gradient(180deg,#ffd59a,#f39a78_70%,#d9707a)]" />
+        <div className={cn("absolute", sunClassName)} style={depth(-8 * parallax, -5 * parallax)}>
+          <div className="sun-rise relative size-full">
+            <div className="absolute -inset-24 rounded-full bg-[radial-gradient(circle,rgb(255_190_130/0.45),transparent_62%)]" />
+            <div className="absolute inset-0 rounded-full bg-[linear-gradient(180deg,#ffd59a,#f39a78_70%,#d9707a)]" />
+          </div>
         </div>
-      </div>
       ) : null}
       {dunes ? (
-      <svg
-        viewBox="0 0 800 300"
-        preserveAspectRatio="none"
-        className="absolute inset-x-[-4%] bottom-0 h-[34%] w-[108%]"
-      >
-        <defs>
-          <linearGradient id={id("dune-a")} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#7a4a6c" />
-            <stop offset="1" stopColor="#4a2f55" />
-          </linearGradient>
-          <linearGradient id={id("dune-b")} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#4e3560" />
-            <stop offset="1" stopColor="#2c2244" />
-          </linearGradient>
-          <linearGradient id={id("dune-c")} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#2f2648" />
-            <stop offset="1" stopColor="#1b1730" />
-          </linearGradient>
-        </defs>
-        <g style={depth(3 * parallax, 0)}>
-          <path d="M0 90C120 40 240 60 360 95S600 140 800 70V300H0Z" fill={`url(#${id("dune-a")})`} />
-        </g>
-        <g style={depth(6 * parallax, 0)}>
-          <path d="M0 160C160 110 300 130 430 170S650 210 800 140V300H0Z" fill={`url(#${id("dune-b")})`} />
-          <path d="M0 175C160 125 300 145 430 185S650 225 800 155" fill="none" stroke="#f0a77c" strokeOpacity="0.18" />
-        </g>
-        <g style={depth(10 * parallax, 0)}>
-          <path d="M0 230C200 190 380 200 520 235S700 260 800 220V300H0Z" fill={frontDune ?? `url(#${id("dune-c")})`} />
-          {frontDune ? null : (
-            <path d="M0 245C200 205 380 215 520 250S700 275 800 235" fill="none" stroke="#f0a77c" strokeOpacity="0.18" />
-          )}
-        </g>
-      </svg>
+        <svg
+          viewBox="0 0 800 300"
+          preserveAspectRatio="none"
+          className="absolute inset-x-[-4%] bottom-0 h-[34%] w-[108%]"
+        >
+          <defs>
+            <linearGradient id={id("dune-a")} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#7a4a6c" />
+              <stop offset="1" stopColor="#4a2f55" />
+            </linearGradient>
+            <linearGradient id={id("dune-b")} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#4e3560" />
+              <stop offset="1" stopColor="#2c2244" />
+            </linearGradient>
+            <linearGradient id={id("dune-c")} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#2f2648" />
+              <stop offset="1" stopColor="#1b1730" />
+            </linearGradient>
+          </defs>
+          <g style={depth(3 * parallax, 0)}>
+            <path d="M0 90C120 40 240 60 360 95S600 140 800 70V300H0Z" fill={`url(#${id("dune-a")})`} />
+          </g>
+          <g style={depth(6 * parallax, 0)}>
+            <path d="M0 160C160 110 300 130 430 170S650 210 800 140V300H0Z" fill={`url(#${id("dune-b")})`} />
+            <path
+              d="M0 175C160 125 300 145 430 185S650 225 800 155"
+              fill="none"
+              stroke="#f0a77c"
+              strokeOpacity="0.18"
+            />
+          </g>
+          <g style={depth(10 * parallax, 0)}>
+            <path
+              d="M0 230C200 190 380 200 520 235S700 260 800 220V300H0Z"
+              fill={frontDune ?? `url(#${id("dune-c")})`}
+            />
+            {frontDune ? null : (
+              <path
+                d="M0 245C200 205 380 215 520 250S700 275 800 235"
+                fill="none"
+                stroke="#f0a77c"
+                strokeOpacity="0.18"
+              />
+            )}
+          </g>
+        </svg>
       ) : null}
     </div>
   );
@@ -180,7 +191,12 @@ export function DuskScene({
 const EVENTS = [
   { asset: "Unboxing, vertical", who: "@dev.makes", note: "Ends in 12 days", tone: "bg-[#f0b55f]" },
   { asset: "Holiday gifting reel", who: "@noor.home", note: "Renewed to March", tone: "bg-[#8fd1b5]" },
-  { asset: "Spring launch, 30s cut", who: "@maya.outdoors", note: "Expired today. Pull from Meta", tone: "bg-[#ef8f9f]" },
+  {
+    asset: "Spring launch, 30s cut",
+    who: "@maya.outdoors",
+    note: "Expired today. Pull from Meta",
+    tone: "bg-[#ef8f9f]",
+  },
   { asset: "Trail test, story set", who: "@juniper.runs", note: "Ends in 3 days", tone: "bg-[#f0b55f]" },
   { asset: "Founder Q&A clip", who: "@lena.builds", note: "Confirmed: paid, 90 days", tone: "bg-[#a9b0f2]" },
 ];

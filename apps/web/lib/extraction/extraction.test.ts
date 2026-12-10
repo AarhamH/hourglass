@@ -86,8 +86,6 @@ describe("getExtractor", () => {
     expect(e).toBeInstanceOf(AnthropicExtractor);
   });
   it("throws when model missing", () => {
-    expect(() => getExtractor({ EXTRACTOR: "anthropic", ANTHROPIC_API_KEY: "k" })).toThrow(
-      /ANTHROPIC_MODEL/,
-    );
+    expect(() => getExtractor({ EXTRACTOR: "anthropic", ANTHROPIC_API_KEY: "k" })).toThrow(/ANTHROPIC_MODEL/);
   });
 });

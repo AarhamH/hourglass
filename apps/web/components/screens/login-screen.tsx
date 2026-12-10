@@ -26,7 +26,7 @@ export function LoginScreen({ next, linkError, magicLinkAction, devLoginAction }
 
       <main className="flex flex-col justify-center px-6 py-12">
         <div className="mx-auto w-full max-w-sm space-y-8">
-          <Link href={routes.home} className="rise w-fit lg:hidden">
+          <Link href={routes.home} className="w-fit rise lg:hidden">
             <Logo />
           </Link>
           <div className="rise space-y-2" style={stagger(1)}>

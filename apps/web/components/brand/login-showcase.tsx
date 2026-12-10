@@ -20,8 +20,16 @@ export function LoginShowcase() {
 
       <div className="relative z-10 flex items-center justify-center gap-10">
         <div className="relative">
-          <div aria-hidden className="absolute -inset-10 rounded-full bg-[radial-gradient(circle,rgb(169_176_242/0.16),transparent_65%)]" />
-          <SandGlass className="relative h-72 text-[#f4ecff] drop-shadow-[0_12px_30px_rgb(0_0_0/0.35)]" cycle={9} grains={14} highlight />
+          <div
+            aria-hidden
+            className="absolute -inset-10 rounded-full bg-[radial-gradient(circle,rgb(169_176_242/0.16),transparent_65%)]"
+          />
+          <SandGlass
+            className="relative h-72 text-[#f4ecff] drop-shadow-[0_12px_30px_rgb(0_0_0/0.35)]"
+            cycle={9}
+            grains={14}
+            highlight
+          />
         </div>
         <EventStack />
       </div>

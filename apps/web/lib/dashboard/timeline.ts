@@ -1,7 +1,13 @@
 import type { RightsStatus } from "@hourglass/core";
 import { type DashboardRow, isConfirmedWithEndDate } from "./rows";
 
-export type TimelineItem = { id: string; label: string; daysLeft: number; status: RightsStatus; endDate: string | null };
+export type TimelineItem = {
+  id: string;
+  label: string;
+  daysLeft: number;
+  status: RightsStatus;
+  endDate: string | null;
+};
 export type PlacedItem = TimelineItem & { x: number; lane: number; clamped: boolean };
 
 export const WINDOW = { past: 14, future: 90 } as const;

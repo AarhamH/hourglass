@@ -6,10 +6,10 @@ export function ReviewProgress({ total, confirmed }: { total: number; confirmed:
   if (total === 0) return null;
   const done = confirmed === total;
   return (
-    <div className="rise flex items-center gap-4" style={stagger(1)}>
+    <div className="flex rise items-center gap-4" style={stagger(1)}>
       <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
         <div
-          className={cn("meter-fill h-full rounded-full", done ? "bg-go" : "bg-iris")}
+          className={cn("h-full meter-fill rounded-full", done ? "bg-go" : "bg-iris")}
           style={{ width: `${(confirmed / total) * 100}%` }}
         />
       </div>

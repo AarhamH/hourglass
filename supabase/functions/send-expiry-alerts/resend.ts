@@ -4,11 +4,11 @@ export type MailMessage = {
   subject: string;
   html: string;
   text: string;
-}
+};
 
 export type Mailer = {
   send(msg: MailMessage): Promise<void>;
-}
+};
 
 export type FetchLike = (
   input: string,

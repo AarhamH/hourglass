@@ -87,7 +87,7 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    @apply bg-background font-sans text-foreground antialiased;
     background-image:
       radial-gradient(1200px 600px at 100% -10%, rgb(232 181 106 / 0.16), transparent 60%),
       radial-gradient(900px 500px at -10% 110%, rgb(79 85 160 / 0.1), transparent 60%);

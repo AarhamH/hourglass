@@ -40,7 +40,7 @@ function Fields() {
         className="grain relative flex flex-col items-center gap-4 overflow-hidden rounded-xl bg-night px-6 py-14 text-center text-night-foreground"
       >
         <SandGlass className="h-28" cycle={3.5} />
-        <p className="font-display font-semibold text-2xl">Reading the contract…</p>
+        <p className="font-display text-2xl font-semibold">Reading the contract…</p>
         <p className="max-w-xs text-sm text-night-foreground/60">
           Pulling out usage, channels and dates. This usually takes a few seconds.
         </p>
@@ -68,7 +68,10 @@ function Fields() {
             <p className="truncate font-medium">{file.name}</p>
             <p className="text-sm text-muted-foreground">{formatSize(file.size)}</p>
           </div>
-          <label htmlFor={CONTRACT_FILE_FIELD} className="cursor-pointer rounded-md px-2.5 py-1.5 text-sm text-muted-foreground hover:bg-accent hover:text-foreground">
+          <label
+            htmlFor={CONTRACT_FILE_FIELD}
+            className="cursor-pointer rounded-md px-2.5 py-1.5 text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
+          >
             Replace
           </label>
           <button
@@ -103,7 +106,9 @@ function Fields() {
               dragging ? "-translate-y-1 rotate-[-6deg]" : "group-hover:-translate-y-0.5",
             )}
           />
-          <span className="font-display text-xl font-semibold">{dragging ? "Drop to upload" : "Drop the signed contract here"}</span>
+          <span className="font-display text-xl font-semibold">
+            {dragging ? "Drop to upload" : "Drop the signed contract here"}
+          </span>
           <span className="text-sm text-muted-foreground">
             or <span className="text-iris underline underline-offset-4">choose a file</span> · PDF up to {MAX_MB} MB
           </span>
@@ -119,7 +124,7 @@ function Fields() {
 /** Drag-and-drop PDF picker that submits to `action` and shows progress while it runs. */
 export function UploadForm({ action }: { action: FormAction }) {
   return (
-    <form action={action} className="rise flex flex-col gap-4" style={stagger(1)}>
+    <form action={action} className="flex rise flex-col gap-4" style={stagger(1)}>
       <Fields />
     </form>
   );

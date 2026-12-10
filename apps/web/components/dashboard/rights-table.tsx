@@ -45,7 +45,10 @@ export function RightsTable({ rows, counts }: { rows: DashboardRow[]; counts: St
   const filterRef = useRef<HTMLInputElement>(null);
   useFocusShortcut(filterRef, FILTER_SHORTCUT);
 
-  const data = useMemo(() => rows.filter((r) => matchesText(r, text) && matchesStatus(r, status)), [rows, text, status]);
+  const data = useMemo(
+    () => rows.filter((r) => matchesText(r, text) && matchesStatus(r, status)),
+    [rows, text, status],
+  );
   const filterCounts = useMemo<Record<StatusFilter, number>>(
     () => ({ all: rows.length, ...counts, unconfirmed: rows.filter((r) => !r.confirmed).length }),
     [rows, counts],
@@ -89,7 +92,7 @@ export function RightsTable({ rows, counts }: { rows: DashboardRow[]; counts: St
 
   return (
     <div className="space-y-6">
-      <div className="rise flex flex-wrap items-center justify-between gap-3" style={stagger(2)}>
+      <div className="flex rise flex-wrap items-center justify-between gap-3" style={stagger(2)}>
         <StatusFilterBar counts={filterCounts} value={status} onChange={setStatus} />
         <div className="relative w-full sm:max-w-xs">
           <Input
@@ -121,7 +124,11 @@ export function RightsTable({ rows, counts }: { rows: DashboardRow[]; counts: St
                   const sorted = h.column.getIsSorted();
                   return (
                     <TableHead key={h.id} className={responsiveClass(h.column.id)} aria-sort={ariaSort(sorted)}>
-                      <button type="button" className="hover:text-foreground" onClick={h.column.getToggleSortingHandler()}>
+                      <button
+                        type="button"
+                        className="hover:text-foreground"
+                        onClick={h.column.getToggleSortingHandler()}
+                      >
                         {flexRender(h.column.columnDef.header, h.getContext())}
                         {sorted === "asc" ? " ↑" : sorted === "desc" ? " ↓" : ""}
                       </button>
@@ -142,13 +149,16 @@ export function RightsTable({ rows, counts }: { rows: DashboardRow[]; counts: St
               visibleRows.map((row) => {
                 const href = routes.contractReview(row.original.contractId);
                 return (
-                  <TableRow key={row.original.key} className="rise group/row" style={stagger(Math.min(row.index, 12))}>
+                  <TableRow key={row.original.key} className="group/row rise" style={stagger(Math.min(row.index, 12))}>
                     {row.getVisibleCells().map((cell, i, cells) => {
                       const isFirst = i === 0;
                       const isLast = i === cells.length - 1;
                       const content = flexRender(cell.column.columnDef.cell, cell.getContext());
                       return (
-                        <TableCell key={cell.id} className={cn(responsiveClass(cell.column.id), isLast && "relative md:pr-24")}>
+                        <TableCell
+                          key={cell.id}
+                          className={cn(responsiveClass(cell.column.id), isLast && "relative md:pr-24")}
+                        >
                           {isFirst ? (
                             <Link
                               href={href}
@@ -163,7 +173,7 @@ export function RightsTable({ rows, counts }: { rows: DashboardRow[]; counts: St
                             <Link
                               href={href}
                               tabIndex={-1}
-                              className="absolute top-1/2 right-4 hidden -translate-y-1/2 translate-x-1 text-sm font-medium text-iris opacity-0 transition-all duration-200 group-hover/row:translate-x-0 group-hover/row:opacity-100 md:block"
+                              className="absolute top-1/2 right-4 hidden translate-x-1 -translate-y-1/2 text-sm font-medium text-iris opacity-0 transition-all duration-200 group-hover/row:translate-x-0 group-hover/row:opacity-100 md:block"
                             >
                               Review →
                             </Link>

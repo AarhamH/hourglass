@@ -8,7 +8,7 @@ export type ConfirmedTerm = {
   endDate: string | null;
   assetName: string;
   creatorName: string;
-}
+};
 
 export type AlertStore = {
   listConfirmedTerms(): Promise<ConfirmedTerm[]>;
@@ -18,7 +18,7 @@ export type AlertStore = {
   claimAlert(termId: string, orgId: string, kind: AlertKind): Promise<string | false>;
   markSent(alertId: string): Promise<void>;
   releaseClaim(alertId: string): Promise<void>;
-}
+};
 
 export type SweepDeps = {
   store: AlertStore;
@@ -26,11 +26,9 @@ export type SweepDeps = {
   today: string;
   appUrl: string;
   from: string;
-}
+};
 
-export async function runAlertSweep(
-  d: SweepDeps,
-): Promise<{ sent: number; skipped: number; failed: number }> {
+export async function runAlertSweep(d: SweepDeps): Promise<{ sent: number; skipped: number; failed: number }> {
   const terms = await d.store.listConfirmedTerms();
   const sentRows = await d.store.listSentAlerts();
   const sent: Record<string, AlertKind[]> = {};

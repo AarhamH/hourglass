@@ -32,7 +32,12 @@ describe("review actions", () => {
     await confirmTermAction(f);
     expect(confirmTerm).toHaveBeenCalledWith(
       {},
-      expect.objectContaining({ orgId: "o1", userId: "u1", termId: "t1", edits: expect.objectContaining({ channels: ["meta", "tiktok"], exclusivity: false }) }),
+      expect.objectContaining({
+        orgId: "o1",
+        userId: "u1",
+        termId: "t1",
+        edits: expect.objectContaining({ channels: ["meta", "tiktok"], exclusivity: false }),
+      }),
     );
     expect(revalidatePath).toHaveBeenCalledWith("/contracts/c1/review");
   });
