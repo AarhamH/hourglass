@@ -1,0 +1,30 @@
+{
+  "creator": { "name": "Jane Doe", "handle": "@janedoe" },
+  "assets": [{ "name": "Summer Launch Reel" }, { "name": "Unboxing Video" }],
+  "terms": [
+    {
+      "usage_type": "organic",
+      "channels": ["instagram"],
+      "start_date": "2026-01-01",
+      "end_date": "2026-06-30",
+      "exclusivity": false,
+      "exclusivity_scope": null,
+      "fee_basis": "flat fee",
+      "asset_name": "Summer Launch Reel",
+      "source_quote": "Brand may repost the Content organically on Instagram from Jan 1 to Jun 30, 2026.",
+      "source_page": 2
+    },
+    {
+      "usage_type": "paid",
+      "channels": ["meta", "tiktok"],
+      "start_date": "2026-02-01",
+      "end_date": null,
+      "exclusivity": true,
+      "exclusivity_scope": "competing beauty brands",
+      "fee_basis": "20% uplift",
+      "asset_name": null,
+      "source_quote": "Paid usage is granted for 90 days with category exclusivity.",
+      "source_page": 3
+    }
+  ]
+}
