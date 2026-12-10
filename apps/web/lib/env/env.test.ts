@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { appUrl, supabasePublicConfig } from "./public";
-import { extractorConfig, isDevAuthEnabled, supabaseServiceRoleKey } from "./server";
+import { billingConfig, extractorConfig, isDevAuthEnabled, supabaseServiceRoleKey } from "./server";
 
 describe("env", () => {
   afterEach(() => vi.unstubAllEnvs());
@@ -41,5 +41,26 @@ describe("env", () => {
       model: "m",
     });
     expect(() => extractorConfig({ EXTRACTOR: "openai" })).toThrow(/Unknown EXTRACTOR/);
+  });
+
+  it("builds a discriminated billing config", () => {
+    expect(billingConfig({})).toEqual({ kind: "fixture" });
+    expect(() => billingConfig({ BILLING: "stripe" })).toThrow(/STRIPE_SECRET_KEY/);
+    expect(() => billingConfig({ BILLING: "paypal" })).toThrow(/Unknown BILLING/);
+    expect(
+      billingConfig({
+        BILLING: "stripe",
+        STRIPE_SECRET_KEY: "sk",
+        STRIPE_WEBHOOK_SECRET: "wh",
+        STRIPE_PRICE_STARTER: "p1",
+        STRIPE_PRICE_GROWTH: "p2",
+        STRIPE_PRICE_AGENCY: "p3",
+      }),
+    ).toEqual({
+      kind: "stripe",
+      secretKey: "sk",
+      webhookSecret: "wh",
+      prices: { starter: "p1", growth: "p2", agency: "p3" },
+    });
   });
 });
