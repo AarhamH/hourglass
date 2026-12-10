@@ -1,0 +1,27 @@
+import Link from "next/link";
+import { createClient } from "@/lib/supabase/server";
+import { getCurrentOrg } from "@/lib/auth/current-org";
+
+export default async function AppLayout({ children }: { children: React.ReactNode }) {
+  const supabase = await createClient();
+  const { email } = await getCurrentOrg(supabase);
+  return (
+    <div className="min-h-screen">
+      <header className="flex items-center justify-between border-b px-6 py-3">
+        <nav className="flex gap-4">
+          <Link href="/dashboard">Dashboard</Link>
+          <Link href="/contracts">Contracts</Link>
+        </nav>
+        <div className="flex items-center gap-3 text-sm">
+          <span>{email}</span>
+          <form action="/auth/signout" method="post">
+            <button type="submit" className="underline">
+              Sign out
+            </button>
+          </form>
+        </div>
+      </header>
+      <main className="p-6">{children}</main>
+    </div>
+  );
+}
