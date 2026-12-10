@@ -4,10 +4,15 @@ import { useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { Button } from "@/components/ui/button";
 import { SandGlass } from "@/components/brand/sandglass";
+import { FileBadge } from "@/components/common/file-badge";
+import { stagger } from "@/components/common/motion";
+import { CONTRACT_FILE_FIELD, MAX_CONTRACT_BYTES } from "@/lib/contracts/validate-upload";
+import type { FormAction } from "@/lib/forms";
 import { cn } from "@/lib/utils";
-import { uploadContract } from "@/app/(app)/contracts/actions";
 
-function formatSize(bytes: number) {
+const MAX_MB = MAX_CONTRACT_BYTES / 1024 / 1024;
+
+function formatSize(bytes: number): string {
   return bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 }
 
@@ -20,7 +25,7 @@ function Fields() {
   function onDrop(e: React.DragEvent<HTMLLabelElement>) {
     e.preventDefault();
     setDragging(false);
-    const dropped = e.dataTransfer.files?.[0];
+    const dropped = e.dataTransfer.files[0];
     if (!dropped || !input.current) return;
     const dt = new DataTransfer();
     dt.items.add(dropped);
@@ -48,8 +53,8 @@ function Fields() {
       {/* The input lives outside both states so the chosen file is always submitted. */}
       <input
         ref={input}
-        id="file"
-        name="file"
+        id={CONTRACT_FILE_FIELD}
+        name={CONTRACT_FILE_FIELD}
         type="file"
         accept=".pdf,application/pdf"
         required
@@ -58,17 +63,12 @@ function Fields() {
       />
       {file ? (
         <div className="flex items-center gap-4 rounded-xl border bg-card px-5 py-4">
-          <span
-            aria-hidden
-            className="grid h-12 w-10 shrink-0 place-items-center rounded-md bg-rose-soft font-mono text-[0.65rem] font-medium text-rose"
-          >
-            PDF
-          </span>
+          <FileBadge size="md" />
           <div className="min-w-0 flex-1">
             <p className="truncate font-medium">{file.name}</p>
             <p className="text-sm text-muted-foreground">{formatSize(file.size)}</p>
           </div>
-          <label htmlFor="file" className="cursor-pointer rounded-md px-2.5 py-1.5 text-sm text-muted-foreground hover:bg-accent hover:text-foreground">
+          <label htmlFor={CONTRACT_FILE_FIELD} className="cursor-pointer rounded-md px-2.5 py-1.5 text-sm text-muted-foreground hover:bg-accent hover:text-foreground">
             Replace
           </label>
           <button
@@ -84,7 +84,7 @@ function Fields() {
         </div>
       ) : (
         <label
-          htmlFor="file"
+          htmlFor={CONTRACT_FILE_FIELD}
           onDragOver={(e) => {
             e.preventDefault();
             setDragging(true);
@@ -96,18 +96,16 @@ function Fields() {
             dragging ? "border-iris bg-iris-soft" : "border-input bg-card hover:border-iris/50",
           )}
         >
-          <span
-            aria-hidden
+          <FileBadge
+            size="lg"
             className={cn(
-              "grid h-14 w-11 place-items-center rounded-md bg-rose-soft font-mono text-xs font-medium text-rose transition-transform duration-300",
+              "transition-transform duration-300",
               dragging ? "-translate-y-1 rotate-[-6deg]" : "group-hover:-translate-y-0.5",
             )}
-          >
-            PDF
-          </span>
+          />
           <span className="font-display text-xl font-semibold">{dragging ? "Drop to upload" : "Drop the signed contract here"}</span>
           <span className="text-sm text-muted-foreground">
-            or <span className="text-iris underline underline-offset-4">choose a file</span> · PDF up to 20 MB
+            or <span className="text-iris underline underline-offset-4">choose a file</span> · PDF up to {MAX_MB} MB
           </span>
         </label>
       )}
@@ -118,9 +116,10 @@ function Fields() {
   );
 }
 
-export function UploadForm() {
+/** Drag-and-drop PDF picker that submits to `action` and shows progress while it runs. */
+export function UploadForm({ action }: { action: FormAction }) {
   return (
-    <form action={uploadContract} className="rise flex flex-col gap-4" style={{ "--i": 1 } as React.CSSProperties}>
+    <form action={action} className="rise flex flex-col gap-4" style={stagger(1)}>
       <Fields />
     </form>
   );
