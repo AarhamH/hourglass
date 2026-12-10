@@ -1,9 +1,11 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import type { RightsStatus } from "@hourglass/core";
+import Link from "next/link";
 import { SandMeter } from "@/components/dashboard/sand-meter";
 import { StatusBadge } from "@/components/dashboard/status-badge";
 import { formatDate, formatDaysLeft } from "@/lib/dashboard/format";
 import { compareDefault, type DashboardRow, remainingShare } from "@/lib/dashboard/rows";
+import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
 export type RightsColumnId = "asset" | "creator" | "usage" | "endDate" | "daysLeft" | "status";
@@ -28,6 +30,13 @@ const RESPONSIVE_COLUMN_CLASS: Partial<Record<RightsColumnId, string>> = {
   endDate: "hidden sm:table-cell",
   status: "hidden sm:table-cell",
 };
+
+/** Row keys are `assetId:termId`; the term id is what the renewal page needs. */
+function renewableTermId(r: DashboardRow): string | null {
+  if (!r.confirmed || (r.status !== "expiring" && r.status !== "expired")) return null;
+  const termId = r.key.split(":")[1];
+  return termId ? termId : null;
+}
 
 /** TanStack types column ids as `string`; this keeps the lookup cast-free. */
 export function responsiveClass(columnId: string): string | undefined {
@@ -102,7 +111,19 @@ export const rightsColumns: (ColumnDef<DashboardRow> & { id: RightsColumnId })[]
     id: "status",
     header: "Status",
     accessorFn: (r) => (r.confirmed ? r.status : "unconfirmed"),
-    cell: ({ row }) => <StatusBadge status={row.original.status} confirmed={row.original.confirmed} />,
+    cell: ({ row }) => {
+      const termId = renewableTermId(row.original);
+      return (
+        <span className="flex items-center gap-3">
+          <StatusBadge status={row.original.status} confirmed={row.original.confirmed} />
+          {termId ? (
+            <Link href={routes.renewal(termId)} className="text-sm font-medium text-primary hover:underline">
+              Renew
+            </Link>
+          ) : null}
+        </span>
+      );
+    },
     sortingFn: (a, b) => statusRank(a.original) - statusRank(b.original),
   },
 ];
