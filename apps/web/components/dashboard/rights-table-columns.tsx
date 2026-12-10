@@ -55,7 +55,9 @@ export const rightsColumns: (ColumnDef<DashboardRow> & { id: RightsColumnId })[]
     cell: ({ row }) => (
       <span>
         {row.original.creatorName ?? "-"}
-        {row.original.creatorHandle ? <span className="text-muted-foreground"> {row.original.creatorHandle}</span> : null}
+        {row.original.creatorHandle ? (
+          <span className="text-muted-foreground"> {row.original.creatorHandle}</span>
+        ) : null}
       </span>
     ),
   },

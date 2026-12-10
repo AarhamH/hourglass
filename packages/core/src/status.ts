@@ -11,13 +11,7 @@ export const STATUS_LABEL: Record<RightsStatus, string> = {
   unknown: "No end date",
 };
 
-export function getRightsStatus({
-  endDate,
-  today,
-}: {
-  endDate: string | null;
-  today: string;
-}): RightsStatus {
+export function getRightsStatus({ endDate, today }: { endDate: string | null; today: string }): RightsStatus {
   if (endDate === null) return "unknown";
   const days = daysUntil(endDate, today);
   if (days < 0) return "expired";

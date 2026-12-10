@@ -6,10 +6,7 @@ describe("safeNextPath", () => {
     expect(safeNextPath("/contracts")).toBe("/contracts");
     expect(safeNextPath("/contracts?a=1")).toBe("/contracts?a=1");
   });
-  it.each(["//evil.com", "https://evil.com", "/\\evil", "", null, undefined, "evil"])(
-    "rejects %s",
-    (v) => {
-      expect(safeNextPath(v)).toBeNull();
-    },
-  );
+  it.each(["//evil.com", "https://evil.com", "/\\evil", "", null, undefined, "evil"])("rejects %s", (v) => {
+    expect(safeNextPath(v)).toBeNull();
+  });
 });

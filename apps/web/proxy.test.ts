@@ -15,9 +15,7 @@ describe("proxy", () => {
     updateSession.mockResolvedValue({ response: NextResponse.next(), user: null });
     const res = await proxy(req("/contracts/abc/review?x=1"));
     expect(res.status).toBe(307);
-    expect(res.headers.get("location")).toBe(
-      "http://localhost:3000/login?next=%2Fcontracts%2Fabc%2Freview%3Fx%3D1",
-    );
+    expect(res.headers.get("location")).toBe("http://localhost:3000/login?next=%2Fcontracts%2Fabc%2Freview%3Fx%3D1");
   });
 
   it("passes signed-in requests through with the refreshed session response", async () => {

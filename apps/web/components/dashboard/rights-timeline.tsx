@@ -25,12 +25,21 @@ export function RightsTimeline({ items, className }: { items: TimelineItem[]; cl
           style={{ left: `${today}%`, width: `${xFor(30) - today}%` }}
         />
         {/* past */}
-        <div aria-hidden className="absolute inset-y-0 left-0 bg-[repeating-linear-gradient(135deg,transparent_0_5px,rgb(36_34_58/0.05)_5px_6px)]" style={{ width: `${today}%` }} />
+        <div
+          aria-hidden
+          className="absolute inset-y-0 left-0 bg-[repeating-linear-gradient(135deg,transparent_0_5px,rgb(36_34_58/0.05)_5px_6px)]"
+          style={{ width: `${today}%` }}
+        />
         {/* weekly ticks */}
         {Array.from({ length: Math.floor((WINDOW.past + WINDOW.future) / 7) + 1 }, (_, i) => {
           const d = -WINDOW.past + i * 7;
           return (
-            <span key={d} aria-hidden className="absolute bottom-0 h-1.5 w-px bg-foreground/20" style={{ left: `${xFor(d)}%` }} />
+            <span
+              key={d}
+              aria-hidden
+              className="absolute bottom-0 h-1.5 w-px bg-foreground/20"
+              style={{ left: `${xFor(d)}%` }}
+            />
           );
         })}
         <span aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-foreground/25" />

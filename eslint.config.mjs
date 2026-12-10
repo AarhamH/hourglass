@@ -145,10 +145,21 @@ export default tseslint.config(
             NO_DEEP_RELATIVE,
             NO_APP_IMPORTS,
             {
-              group: ["@/components/*", "!@/components/ui", "!@/components/ui/*", "!@/components/common", "!@/components/common/*", "!@/components/brand", "!@/components/brand/*"],
+              group: [
+                "@/components/*",
+                "!@/components/ui",
+                "!@/components/ui/*",
+                "!@/components/common",
+                "!@/components/common/*",
+                "!@/components/brand",
+                "!@/components/brand/*",
+              ],
               message: "Base components may only depend on ui/, brand/ and other common/ components.",
             },
-            { group: ["@/lib/data/*", "@/lib/session", "@/lib/supabase/*"], message: "Base components take data via props." },
+            {
+              group: ["@/lib/data/*", "@/lib/session", "@/lib/supabase/*"],
+              message: "Base components take data via props.",
+            },
           ],
         },
       ],
@@ -181,4 +192,3 @@ export default tseslint.config(
   // JS config files are not part of any tsconfig.
   { files: ["**/*.{js,mjs,cjs}"], extends: [tseslint.configs.disableTypeChecked] },
 );
-

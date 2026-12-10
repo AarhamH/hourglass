@@ -16,7 +16,7 @@ export function EmptyState({ title, description, action, size = "md", className 
   return (
     <div
       className={cn(
-        "grain rise relative flex flex-col items-center gap-4 overflow-hidden rounded-xl border border-dashed border-sand bg-card px-6 py-16 text-center",
+        "grain relative flex rise flex-col items-center gap-4 overflow-hidden rounded-xl border border-dashed border-sand bg-card px-6 py-16 text-center",
         className,
       )}
     >

@@ -34,7 +34,7 @@ export function TermReviewForm({ term, assets, action, index = 0, total = 1 }: T
       action={action}
       style={stagger(index + 2)}
       className={cn(
-        "rise relative overflow-hidden rounded-xl border bg-card",
+        "relative rise overflow-hidden rounded-xl border bg-card",
         "before:absolute before:inset-y-0 before:left-0 before:w-1",
         confirmed ? "before:bg-go" : "before:bg-sand",
       )}
@@ -75,7 +75,12 @@ export function TermReviewForm({ term, assets, action, index = 0, total = 1 }: T
             />
           </FormField>
           <FormField htmlFor={fieldId("start")} label="Start date">
-            <Input id={fieldId("start")} type="date" name={TERM_FIELDS.startDate} defaultValue={term.start_date ?? ""} />
+            <Input
+              id={fieldId("start")}
+              type="date"
+              name={TERM_FIELDS.startDate}
+              defaultValue={term.start_date ?? ""}
+            />
           </FormField>
           <FormField htmlFor={fieldId("end")} label="End date">
             <Input id={fieldId("end")} type="date" name={TERM_FIELDS.endDate} defaultValue={term.end_date ?? ""} />

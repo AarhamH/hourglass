@@ -3,8 +3,7 @@
 import { useId } from "react";
 import { cn } from "@/lib/utils";
 
-const GLASS =
-  "M24 12H96C96 48 64 62 60 80C64 98 96 112 96 148H24C24 112 56 98 60 80C56 62 24 48 24 12Z";
+const GLASS = "M24 12H96C96 48 64 62 60 80C64 98 96 112 96 148H24C24 112 56 98 60 80C56 62 24 48 24 12Z";
 
 /** Hourglass that drains, then flips. Pure CSS animation; static under reduced motion. */
 export function SandGlass({

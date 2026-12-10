@@ -96,11 +96,7 @@ export function supabaseConfirmDb(supabase: Db): ConfirmDb {
       return (data as TermRow | null) ?? null;
     },
     async updateTerm(orgId, termId, patch) {
-      const { error } = await supabase
-        .from("rights_terms")
-        .update(patch)
-        .eq("id", termId)
-        .eq("org_id", orgId);
+      const { error } = await supabase.from("rights_terms").update(patch).eq("id", termId).eq("org_id", orgId);
       if (error) throw new Error(`term update failed: ${error.message}`);
     },
     async insertAudit(entry) {

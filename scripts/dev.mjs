@@ -47,7 +47,9 @@ if (supabase(["status"], { quiet: true }).status !== 0) {
 
 // 3. Apply any migrations added since the stack was created.
 if (supabase(["migration", "up", "--local"]).status !== 0) {
-  fail("Applying migrations failed. See the output above, or run `pnpm exec supabase db reset` to rebuild the local DB.");
+  fail(
+    "Applying migrations failed. See the output above, or run `pnpm exec supabase db reset` to rebuild the local DB.",
+  );
 }
 
 // 4. Read the local URL and keys straight from the running stack.
@@ -116,11 +118,13 @@ process.on("SIGTERM", () => shutdown(0));
 
 if (withFunctions) {
   const fnEnv = join(root, "supabase/functions/.env");
-  start(
+  start("functions", "pnpm", [
+    "exec",
+    "supabase",
     "functions",
-    "pnpm",
-    ["exec", "supabase", "functions", "serve", ...(existsSync(fnEnv) ? ["--env-file", fnEnv] : [])],
-  );
+    "serve",
+    ...(existsSync(fnEnv) ? ["--env-file", fnEnv] : []),
+  ]);
 }
 
 console.log(`

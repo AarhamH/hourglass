@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-const pageHeader = cva("rise flex flex-wrap items-end justify-between", {
+const pageHeader = cva("flex rise flex-wrap items-end justify-between", {
   variants: {
     variant: {
       default: "gap-4",

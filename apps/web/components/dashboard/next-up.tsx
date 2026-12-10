@@ -35,10 +35,17 @@ export function NextUp({ row }: { row: DatedRow | null }) {
       )}
     >
       <div className="text-center">
-        <p className={cn("font-display text-4xl leading-none font-semibold tabular-nums", urgent ? "text-warn" : "text-iris")}>
+        <p
+          className={cn(
+            "font-display text-4xl leading-none font-semibold tabular-nums",
+            urgent ? "text-warn" : "text-iris",
+          )}
+        >
           {days}
         </p>
-        <p className="mt-1 text-[0.65rem] tracking-wide text-muted-foreground uppercase">{days === 1 ? "day" : "days"}</p>
+        <p className="mt-1 text-[0.65rem] tracking-wide text-muted-foreground uppercase">
+          {days === 1 ? "day" : "days"}
+        </p>
       </div>
       <div className="min-w-0 flex-1">
         <p className="text-xs text-muted-foreground">Next to expire</p>
@@ -47,7 +54,11 @@ export function NextUp({ row }: { row: DatedRow | null }) {
           {[row.creatorName, row.usageType].filter(Boolean).join(" · ")}
           {row.endDate ? ` · ends ${row.endDate}` : ""}
         </p>
-        <SandMeter share={remainingShare(row.startDate, row.endDate)} status={row.status} className="mt-2 text-foreground" />
+        <SandMeter
+          share={remainingShare(row.startDate, row.endDate)}
+          status={row.status}
+          className="mt-2 text-foreground"
+        />
       </div>
       <NudgeArrow className="text-muted-foreground" />
     </Link>

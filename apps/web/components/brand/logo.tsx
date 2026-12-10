@@ -15,13 +15,7 @@ export function HourglassMark({ className, title }: { className?: string; title?
       aria-hidden={title ? undefined : true}
     >
       {title ? <title>{title}</title> : null}
-      <path
-        d={HOURGLASS_PATH}
-        stroke="currentColor"
-        strokeWidth={1.5}
-        strokeLinejoin="round"
-        strokeLinecap="round"
-      />
+      <path d={HOURGLASS_PATH} stroke="currentColor" strokeWidth={1.5} strokeLinejoin="round" strokeLinecap="round" />
       <circle cx="12" cy="16.4" r="1" className="mark-grain fill-sand" />
     </svg>
   );
@@ -39,7 +33,11 @@ export function Logo({
   return (
     <span className={cn("group inline-flex items-center gap-2", className)}>
       <HourglassMark className={markClassName} />
-      <span className={cn("font-display text-[1.3rem] leading-none font-semibold tracking-[-0.04em]", wordmarkClassName)}>hourglass</span>
+      <span
+        className={cn("font-display text-[1.3rem] leading-none font-semibold tracking-[-0.04em]", wordmarkClassName)}
+      >
+        hourglass
+      </span>
     </span>
   );
 }

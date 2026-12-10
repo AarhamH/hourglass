@@ -47,7 +47,12 @@ export function LandingHero() {
             Know the day an ad&rsquo;s rights{" "}
             <span className="relative inline-block whitespace-nowrap text-[#ffd59a]">
               run out.
-              <svg aria-hidden viewBox="0 0 200 14" preserveAspectRatio="none" className="absolute -bottom-2 left-0 h-3 w-full text-[#f0a77c]">
+              <svg
+                aria-hidden
+                viewBox="0 0 200 14"
+                preserveAspectRatio="none"
+                className="absolute -bottom-2 left-0 h-3 w-full text-[#f0a77c]"
+              >
                 <path
                   d="M2 9C40 3 80 3 110 7S170 12 198 4"
                   fill="none"
@@ -60,11 +65,11 @@ export function LandingHero() {
               </svg>
             </span>
           </h1>
-          <p className="rise max-w-md text-lg leading-relaxed text-white/75" style={stagger(3)}>
-            Hourglass reads your creator contracts, keeps every usage term on record, and warns you
-            before a paid ad outlives its licence.
+          <p className="max-w-md rise text-lg leading-relaxed text-white/75" style={stagger(3)}>
+            Hourglass reads your creator contracts, keeps every usage term on record, and warns you before a paid ad
+            outlives its licence.
           </p>
-          <div className="rise flex flex-wrap items-center gap-4" style={stagger(4)}>
+          <div className="flex rise flex-wrap items-center gap-4" style={stagger(4)}>
             <Link
               href={routes.login}
               className="group inline-flex h-12 items-center gap-2 rounded-md bg-white px-6 text-sm font-semibold text-[#2a2350] shadow-[0_12px_30px_-12px_rgb(0_0_0/0.6)] transition-transform duration-200 hover:-translate-y-0.5"
@@ -74,16 +79,27 @@ export function LandingHero() {
                 →
               </span>
             </Link>
-            <a href="#how" className="inline-flex h-12 items-center px-2 text-sm text-white/80 underline-offset-4 hover:text-white hover:underline">
+            <a
+              href="#how"
+              className="inline-flex h-12 items-center px-2 text-sm text-white/80 underline-offset-4 hover:text-white hover:underline"
+            >
               See how it works
             </a>
           </div>
         </div>
 
-        <div className="rise relative hidden items-center justify-center gap-6 lg:flex" style={stagger(3)}>
+        <div className="relative hidden rise items-center justify-center gap-6 lg:flex" style={stagger(3)}>
           <div className="relative">
-            <div aria-hidden className="absolute -inset-14 rounded-full bg-[radial-gradient(circle,rgb(255_200_140/0.3),transparent_65%)]" />
-            <SandGlass className="relative h-80 text-[#f4ecff] drop-shadow-[0_16px_36px_rgb(0_0_0/0.4)]" cycle={9} grains={18} highlight />
+            <div
+              aria-hidden
+              className="absolute -inset-14 rounded-full bg-[radial-gradient(circle,rgb(255_200_140/0.3),transparent_65%)]"
+            />
+            <SandGlass
+              className="relative h-80 text-[#f4ecff] drop-shadow-[0_16px_36px_rgb(0_0_0/0.4)]"
+              cycle={9}
+              grains={18}
+              highlight
+            />
           </div>
           <EventStack className="-ml-6 self-end" />
         </div>

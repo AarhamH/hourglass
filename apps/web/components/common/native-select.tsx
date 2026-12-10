@@ -15,7 +15,7 @@ export function NativeSelect({ options, className, ...props }: NativeSelectProps
   return (
     <select
       className={cn(
-        "h-10 w-full rounded-md border border-input bg-card px-3 text-sm outline-none transition-[border-color,box-shadow] duration-200 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        "h-10 w-full rounded-md border border-input bg-card px-3 text-sm transition-[border-color,box-shadow] duration-200 outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
         className,
       )}
       {...props}

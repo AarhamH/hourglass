@@ -9,7 +9,7 @@ export type ExpiryAlertProps = {
   endDate: string;
   daysLeft: number;
   dashboardUrl: string;
-}
+};
 
 export const NOT_LEGAL_ADVICE = "Not legal advice. Always check the original contract.";
 
@@ -40,9 +40,7 @@ export function ExpiryAlertEmail(p: ExpiryAlertProps) {
   );
 }
 
-export async function renderExpiryEmail(
-  p: ExpiryAlertProps,
-): Promise<{ subject: string; html: string; text: string }> {
+export async function renderExpiryEmail(p: ExpiryAlertProps): Promise<{ subject: string; html: string; text: string }> {
   const el = <ExpiryAlertEmail {...p} />;
   const [html, text] = await Promise.all([render(el), render(el, { plainText: true })]);
   return { subject: expirySubject(p.kind, p.assetName, p.daysLeft), html, text };

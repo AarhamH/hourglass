@@ -29,7 +29,18 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["usage_type", "channels", "start_date", "end_date", "exclusivity", "exclusivity_scope", "fee_basis", "asset_name", "source_quote", "source_page"],
+        "required": [
+          "usage_type",
+          "channels",
+          "start_date",
+          "end_date",
+          "exclusivity",
+          "exclusivity_scope",
+          "fee_basis",
+          "asset_name",
+          "source_quote",
+          "source_page"
+        ],
         "properties": {
           "usage_type": { "type": "string", "enum": ["organic", "paid", "whitelisting"] },
           "channels": { "type": "array", "items": { "type": "string" } },

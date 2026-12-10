@@ -1,8 +1,4 @@
-import {
-  rightsExtractionJsonSchema,
-  rightsExtractionSchema,
-  type RightsExtraction,
-} from "@hourglass/schema";
+import { rightsExtractionJsonSchema, rightsExtractionSchema, type RightsExtraction } from "@hourglass/schema";
 import { ExtractionError, type Extractor } from "./types";
 
 const TOOL_NAME = "record_rights_terms";
@@ -89,10 +85,7 @@ export class AnthropicExtractor implements Extractor {
 
     const parsed = rightsExtractionSchema.safeParse(block.input);
     if (!parsed.success) {
-      throw new ExtractionError(
-        "invalid_output",
-        `Model output failed validation: ${parsed.error.message}`,
-      );
+      throw new ExtractionError("invalid_output", `Model output failed validation: ${parsed.error.message}`);
     }
     return parsed.data;
   }
