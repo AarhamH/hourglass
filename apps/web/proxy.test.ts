@@ -30,6 +30,12 @@ describe("proxy", () => {
     expect(res.headers.get("location")).toBe("http://localhost:3000/login?next=%2Fsettings");
   });
 
+  it("protects /renewals", async () => {
+    updateSession.mockResolvedValue({ response: NextResponse.next(), user: null });
+    const res = await proxy(req("/renewals/t1"));
+    expect(res.headers.get("location")).toBe("http://localhost:3000/login?next=%2Frenewals%2Ft1");
+  });
+
   it("passes signed-in requests through with the refreshed session response", async () => {
     const response = NextResponse.next();
     updateSession.mockResolvedValue({ response, user: { id: "u1" } });
@@ -37,6 +43,12 @@ describe("proxy", () => {
   });
 
   it("only guards the signed-in app routes", () => {
-    expect(config.matcher).toEqual(["/dashboard/:path*", "/contracts/:path*", "/ads/:path*", "/settings/:path*"]);
+    expect(config.matcher).toEqual([
+      "/dashboard/:path*",
+      "/contracts/:path*",
+      "/ads/:path*",
+      "/settings/:path*",
+      "/renewals/:path*",
+    ]);
   });
 });

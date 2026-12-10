@@ -10,6 +10,7 @@ export const routes = {
   signOut: "/auth/signout",
   authCallback: "/auth/callback",
   adDetail: (id: string): string => `/ads/${id}`,
+  renewal: (termId: string): string => `/renewals/${termId}`,
   contractReview: (contractId: string): string => `/contracts/${contractId}/review`,
   contractsWithError: (message: string): string => `/contracts?error=${encodeURIComponent(message)}`,
 } as const;
