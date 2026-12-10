@@ -1,7 +1,7 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { rightsExtractionSchema } from "@hourglass/schema";
-import type { Database, Json } from "@/lib/db/database.types";
+import type { Json } from "@/lib/db/database.types";
+import type { Db } from "@/lib/supabase/types";
 
 const termShape = rightsExtractionSchema.shape.terms.element.shape;
 
@@ -14,11 +14,11 @@ export const termEditsSchema = z
     exclusivity: termShape.exclusivity,
     exclusivity_scope: termShape.exclusivity_scope,
     fee_basis: termShape.fee_basis,
-    asset_id: z.union([z.string().uuid(), z.null()]),
+    asset_id: z.union([z.uuid(), z.null()]),
   })
   .strict()
   .refine((v) => !v.start_date || !v.end_date || v.end_date >= v.start_date, {
-    message: "End date must not be before start date",
+    error: "End date must not be before start date",
     path: ["end_date"],
   });
 
@@ -44,7 +44,7 @@ export type AuditEntry = {
   after: TermRow;
 };
 
-export interface ConfirmDb {
+export type ConfirmDb = {
   getTerm(orgId: string, termId: string): Promise<TermRow | null>;
   updateTerm(
     orgId: string,
@@ -52,7 +52,7 @@ export interface ConfirmDb {
     patch: TermEdits & { confirmed_by: string; confirmed_at: string },
   ): Promise<void>;
   insertAudit(entry: AuditEntry): Promise<void>;
-}
+};
 
 export async function confirmTerm(
   db: ConfirmDb,
@@ -83,7 +83,7 @@ export async function confirmTerm(
 const COLUMNS =
   "id, org_id, contract_id, asset_id, usage_type, channels, start_date, end_date, exclusivity, exclusivity_scope, fee_basis, source_quote, source_page, confirmed_by, confirmed_at";
 
-export function supabaseConfirmDb(supabase: SupabaseClient<Database>): ConfirmDb {
+export function supabaseConfirmDb(supabase: Db): ConfirmDb {
   return {
     async getTerm(orgId, termId) {
       const { data, error } = await supabase

@@ -1,9 +1,8 @@
-import * as React from "react";
 import { Body, Button, Container, Head, Heading, Html, Text } from "@react-email/components";
 import { render } from "@react-email/render";
 import type { AlertKind } from "@hourglass/core";
 
-export interface ExpiryAlertProps {
+export type ExpiryAlertProps = {
   kind: AlertKind;
   assetName: string;
   creatorName: string;

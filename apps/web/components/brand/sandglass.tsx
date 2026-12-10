@@ -30,7 +30,7 @@ export function SandGlass({
       role={label ? "img" : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}
-      style={{ "--cycle": `${cycle}s` } as React.CSSProperties}
+      style={{ "--cycle": `${cycle}s` }}
     >
       <defs>
         <clipPath id={clip}>
@@ -63,7 +63,7 @@ export function SandGlass({
                   cy={82}
                   r={1.4}
                   fill="var(--sand)"
-                  style={{ animationDelay: `${(i / grains) * -1.1}s`, "--fall": `${48 + ((i * 13) % 14)}px` } as React.CSSProperties}
+                  style={{ animationDelay: `${(i / grains) * -1.1}s`, "--fall": `${48 + ((i * 13) % 14)}px` }}
                 />
               ))}
             </g>

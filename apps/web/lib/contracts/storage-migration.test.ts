@@ -15,7 +15,7 @@ describe("contracts storage migration", () => {
   });
   for (const op of ["select", "insert", "delete"]) {
     it(`has ${op} policy using is_org_member on the org folder`, () => {
-      const m = sql.match(new RegExp(`create policy \\w+ on storage\\.objects for ${op}[\\s\\S]*?;`));
+      const m = new RegExp(`create policy \\w+ on storage\\.objects for ${op}[\\s\\S]*?;`).exec(sql);
       expect(m?.[0]).toMatch(/bucket_id = 'contracts'/);
       expect(m?.[0]).toMatch(/public\.is_org_member\(\(\(storage\.foldername\(name\)\)\[1\]\)::uuid\)/);
     });

@@ -4,8 +4,8 @@ import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { SandGlass } from "@/components/brand/sandglass";
 import { DuskScene, EventStack, trackParallax } from "@/components/brand/dusk-scene";
-
-const v = (i: number) => ({ "--i": i }) as React.CSSProperties;
+import { stagger } from "@/components/common/motion";
+import { routes } from "@/lib/routes";
 
 /** Full-bleed dusk hero for the landing page. The front dune melts into the page background. */
 export function LandingHero() {
@@ -30,7 +30,7 @@ export function LandingHero() {
             How it works
           </a>
           <Link
-            href="/login"
+            href={routes.login}
             className="rounded-md border border-white/20 bg-white/10 px-3 py-1.5 font-medium backdrop-blur-md transition-colors hover:bg-white/20"
           >
             Sign in
@@ -40,10 +40,10 @@ export function LandingHero() {
 
       <div className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 items-center gap-12 px-6 pt-6 pb-48 lg:grid-cols-[1.15fr_1fr]">
         <div className="space-y-7">
-          <p className="rise text-sm text-white/70" style={v(1)}>
+          <p className="rise text-sm text-white/70" style={stagger(1)}>
             Usage-rights tracking for creator marketing teams
           </p>
-          <h1 className="rise text-5xl leading-[1.02] md:text-7xl" style={v(2)}>
+          <h1 className="rise text-5xl leading-[1.02] md:text-7xl" style={stagger(2)}>
             Know the day an ad&rsquo;s rights{" "}
             <span className="relative inline-block whitespace-nowrap text-[#ffd59a]">
               run out.
@@ -55,18 +55,18 @@ export function LandingHero() {
                   strokeWidth="3"
                   strokeLinecap="round"
                   className="draw-in"
-                  style={{ "--len": 210 } as React.CSSProperties}
+                  style={{ "--len": 210 }}
                 />
               </svg>
             </span>
           </h1>
-          <p className="rise max-w-md text-lg leading-relaxed text-white/75" style={v(3)}>
+          <p className="rise max-w-md text-lg leading-relaxed text-white/75" style={stagger(3)}>
             Hourglass reads your creator contracts, keeps every usage term on record, and warns you
             before a paid ad outlives its licence.
           </p>
-          <div className="rise flex flex-wrap items-center gap-4" style={v(4)}>
+          <div className="rise flex flex-wrap items-center gap-4" style={stagger(4)}>
             <Link
-              href="/login"
+              href={routes.login}
               className="group inline-flex h-12 items-center gap-2 rounded-md bg-white px-6 text-sm font-semibold text-[#2a2350] shadow-[0_12px_30px_-12px_rgb(0_0_0/0.6)] transition-transform duration-200 hover:-translate-y-0.5"
             >
               Open your ledger
@@ -80,7 +80,7 @@ export function LandingHero() {
           </div>
         </div>
 
-        <div className="rise relative hidden items-center justify-center gap-6 lg:flex" style={v(3)}>
+        <div className="rise relative hidden items-center justify-center gap-6 lg:flex" style={stagger(3)}>
           <div className="relative">
             <div aria-hidden className="absolute -inset-14 rounded-full bg-[radial-gradient(circle,rgb(255_200_140/0.3),transparent_65%)]" />
             <SandGlass className="relative h-80 text-[#f4ecff] drop-shadow-[0_16px_36px_rgb(0_0_0/0.4)]" cycle={9} grains={18} highlight />

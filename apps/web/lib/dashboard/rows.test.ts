@@ -40,7 +40,7 @@ describe("buildDashboardRows", () => {
   });
   it("targets a single asset when asset_id set", () => {
     const rows = build([term({ id: "t1", asset_id: "a1" })]);
-    expect(rows.filter((r) => r.assetId === "a2")[0]!.status).toBe("unknown");
+    expect(rows.find((r) => r.assetId === "a2")!.status).toBe("unknown");
     expect(rows.filter((r) => r.assetId === "a1")).toHaveLength(1);
   });
   it("gives assets without terms an unknown row", () => {

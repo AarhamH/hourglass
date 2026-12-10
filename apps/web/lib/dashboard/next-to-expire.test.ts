@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { DashboardRow } from "@/lib/dashboard/rows";
-import { nextToExpire } from "./next-up";
+import { nextToExpire } from "./rows";
 
 const row = (key: string, daysLeft: number | null, confirmed = true): DashboardRow => ({
   key,

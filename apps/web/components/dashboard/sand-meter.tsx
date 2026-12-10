@@ -1,25 +1,16 @@
 import type { RightsStatus } from "@hourglass/core";
+import { stagger } from "@/components/common/motion";
+import { STATUS_TONE, TONE_DOT } from "@/components/common/tone";
 import { cn } from "@/lib/utils";
-
-const FILL: Record<RightsStatus, string> = {
-  ok: "bg-go",
-  expiring: "bg-warn",
-  expired: "bg-stop",
-  unknown: "bg-muted-foreground/40",
-};
-
-/** Share of the licence term still remaining, 0..1. Null when dates are missing. */
-export function remainingShare(start: string | null, end: string | null, today: Date = new Date()): number | null {
-  if (!start || !end) return null;
-  const s = Date.parse(start);
-  const e = Date.parse(end);
-  if (Number.isNaN(s) || Number.isNaN(e) || e <= s) return null;
-  return Math.min(1, Math.max(0, (e - today.getTime()) / (e - s)));
-}
 
 const GRAINS = 10;
 
-/** A row of sand grains: the filled ones are the share of the term still left. */
+/** Unknown-status grains are dimmed further than the shared muted dot. */
+function fillFor(status: RightsStatus): string {
+  return status === "unknown" ? "bg-muted-foreground/40" : TONE_DOT[STATUS_TONE[status]];
+}
+
+/** A row of sand grains: the filled ones are the share of the term still left (see `remainingShare`). */
 export function SandMeter({
   share,
   status,
@@ -45,8 +36,8 @@ export function SandMeter({
       {Array.from({ length: GRAINS }, (_, i) => (
         <span
           key={i}
-          className={cn("rise size-1.5 rounded-full", i < filled ? FILL[status] : "bg-current opacity-15")}
-          style={{ "--i": index + i * 0.4 } as React.CSSProperties}
+          className={cn("rise size-1.5 rounded-full", i < filled ? fillFor(status) : "bg-current opacity-15")}
+          style={stagger(index + i * 0.4)}
         />
       ))}
     </span>

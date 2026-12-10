@@ -1,4 +1,4 @@
-export interface MailMessage {
+export type MailMessage = {
   from: string;
   to: string[];
   subject: string;
@@ -6,7 +6,7 @@ export interface MailMessage {
   text: string;
 }
 
-export interface Mailer {
+export type Mailer = {
   send(msg: MailMessage): Promise<void>;
 }
 

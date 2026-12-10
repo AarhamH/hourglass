@@ -1,5 +1,5 @@
 import type { RightsStatus } from "@hourglass/core";
-import type { DashboardRow } from "./rows";
+import { type DashboardRow, isConfirmedWithEndDate } from "./rows";
 
 export type TimelineItem = { id: string; label: string; daysLeft: number; status: RightsStatus; endDate: string | null };
 export type PlacedItem = TimelineItem & { x: number; lane: number; clamped: boolean };
@@ -11,8 +11,8 @@ const MIN_GAP = 4; // percent of width before a marker moves to the next lane
 /** Confirmed rows with an end date, as timeline items. */
 export function timelineItems(rows: DashboardRow[]): TimelineItem[] {
   return rows
-    .filter((r) => r.confirmed && r.daysLeft !== null)
-    .map((r) => ({ id: r.key, label: r.assetName, daysLeft: r.daysLeft as number, status: r.status, endDate: r.endDate }));
+    .filter(isConfirmedWithEndDate)
+    .map((r) => ({ id: r.key, label: r.assetName, daysLeft: r.daysLeft, status: r.status, endDate: r.endDate }));
 }
 
 /** Horizontal position (0..100) for a day offset within the window. */

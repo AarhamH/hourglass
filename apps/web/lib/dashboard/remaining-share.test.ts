@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { remainingShare } from "./sand-meter";
+import { remainingShare } from "./rows";
 
 describe("remainingShare", () => {
   const today = new Date("2026-06-01T00:00:00Z");

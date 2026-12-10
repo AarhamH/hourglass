@@ -9,7 +9,7 @@ import { ExtractionError } from "./types";
 const pdf = new Uint8Array([37, 80, 68, 70]);
 
 function fakeFetch(body: unknown, status = 200) {
-  const calls: Array<{ url: string; init: RequestInit }> = [];
+  const calls: { url: string; init: RequestInit }[] = [];
   const f = (async (url: string, init: RequestInit) => {
     calls.push({ url, init });
     return new Response(JSON.stringify(body), { status });
@@ -45,7 +45,7 @@ describe("AnthropicExtractor", () => {
   });
 
   it("throws invalid_output when source_page is missing", async () => {
-    const bad = structuredClone(sample) as { terms: Array<Record<string, unknown>> };
+    const bad = structuredClone(sample) as { terms: Record<string, unknown>[] };
     delete bad.terms[0]!.source_page;
     const { f } = fakeFetch(toolResp(bad));
     await expect(make(f).extract({ pdf, fileName: "a.pdf" })).rejects.toMatchObject({

@@ -1,8 +1,10 @@
 import type { RightsExtraction } from "@hourglass/schema";
 
-export interface Extractor {
-  extract(input: { pdf: Uint8Array; fileName: string }): Promise<RightsExtraction>;
-}
+export type ExtractInput = { pdf: Uint8Array; fileName: string };
+
+export type Extractor = {
+  extract(input: ExtractInput): Promise<RightsExtraction>;
+};
 
 export type ExtractionErrorCode = "http" | "no_tool_output" | "invalid_output";
 

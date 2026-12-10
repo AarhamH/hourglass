@@ -1,12 +1,7 @@
 import { WINDOW, placeItems, xFor, type TimelineItem } from "@/lib/dashboard/timeline";
+import { stagger } from "@/components/common/motion";
+import { STATUS_TONE, TONE_DOT } from "@/components/common/tone";
 import { cn } from "@/lib/utils";
-
-const DOT = {
-  ok: "bg-go",
-  expiring: "bg-warn",
-  expired: "bg-stop",
-  unknown: "bg-muted-foreground",
-} as const;
 
 const MARKS = [
   { d: 30, label: "30 days" },
@@ -60,10 +55,10 @@ export function RightsTimeline({ items, className }: { items: TimelineItem[]; cl
                   "land block size-2.5 rounded-full ring-2 ring-card transition-transform duration-200 group-hover:scale-150",
                   p.status === "expiring" && "shadow-[0_0_0_4px_rgb(164_106_20/0.15)]",
                   p.status === "expired" && "shadow-[0_0_0_4px_rgb(176_70_90/0.15)]",
-                  DOT[p.status],
+                  TONE_DOT[STATUS_TONE[p.status]],
                   p.clamped && "opacity-50",
                 )}
-                style={{ "--i": i } as React.CSSProperties}
+                style={stagger(i)}
               />
               <span
                 role="tooltip"
@@ -86,7 +81,7 @@ export function RightsTimeline({ items, className }: { items: TimelineItem[]; cl
         {MARKS.map((m) => (
           <span
             key={m.d}
-            className={cn("absolute -translate-x-1/2 whitespace-nowrap", m.d === 0 && "text-iris", m.d === 90 && "-translate-x-full")}
+            className={cn("absolute -translate-x-1/2 whitespace-nowrap", m.d === 90 && "-translate-x-full")}
             style={{ left: `${xFor(m.d)}%` }}
           >
             {m.d === 90 && later > 0 ? `90 days · ${later} later →` : m.label}

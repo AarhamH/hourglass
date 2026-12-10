@@ -1,32 +1,20 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
 import type { RightsExtraction } from "@hourglass/schema";
-import type { Database } from "@/lib/db/database.types";
+import type { Insert, UsageType } from "@/lib/db/types";
+import type { Db } from "@/lib/supabase/types";
 
-export type TermInsert = {
-  org_id: string;
-  contract_id: string;
-  asset_id: string | null;
-  usage_type: "organic" | "paid" | "whitelisting";
-  channels: string[];
-  start_date: string | null;
-  end_date: string | null;
-  exclusivity: boolean;
-  exclusivity_scope: string | null;
-  fee_basis: string | null;
-  source_quote: string;
-  source_page: number;
-  confirmed_by: null;
-  confirmed_at: null;
-};
+/** A freshly extracted term: every column set explicitly, and never pre-confirmed. */
+export type TermInsert = Required<
+  Omit<Insert<"rights_terms">, "id" | "created_at" | "usage_type" | "confirmed_by" | "confirmed_at">
+> & { usage_type: UsageType; confirmed_by: null; confirmed_at: null };
 
-export interface ExtractionDb {
+export type ExtractionDb = {
   upsertCreator(input: { orgId: string; name: string; handle: string | null }): Promise<{ id: string }>;
   insertAssets(
     rows: { orgId: string; contractId: string; creatorId: string; name: string }[],
   ): Promise<{ id: string; name: string }[]>;
   insertTerms(rows: TermInsert[]): Promise<void>;
   markContractExtracted(input: { contractId: string; creatorId: string }): Promise<void>;
-}
+};
 
 export async function persistExtraction(
   db: ExtractionDb,
@@ -64,7 +52,7 @@ export async function persistExtraction(
   await db.markContractExtracted({ contractId, creatorId: creator.id });
 }
 
-export function supabaseExtractionDb(supabase: SupabaseClient<Database>): ExtractionDb {
+export function supabaseExtractionDb(supabase: Db): ExtractionDb {
   return {
     async upsertCreator({ orgId, name, handle }) {
       if (handle === null) {
@@ -97,7 +85,7 @@ export function supabaseExtractionDb(supabase: SupabaseClient<Database>): Extrac
         )
         .select("id, name");
       if (error) throw new Error(`asset insert failed: ${error.message}`);
-      return data ?? [];
+      return data;
     },
     async insertTerms(rows) {
       const { error } = await supabase.from("rights_terms").insert(rows);
