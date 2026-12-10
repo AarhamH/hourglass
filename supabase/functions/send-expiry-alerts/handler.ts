@@ -2,7 +2,7 @@ import { daysUntil, planAlerts, type AlertKind } from "@hourglass/core";
 import { renderExpiryEmail } from "./email.tsx";
 import type { Mailer } from "./resend.ts";
 
-export interface ConfirmedTerm {
+export type ConfirmedTerm = {
   termId: string;
   orgId: string;
   endDate: string | null;
@@ -10,7 +10,7 @@ export interface ConfirmedTerm {
   creatorName: string;
 }
 
-export interface AlertStore {
+export type AlertStore = {
   listConfirmedTerms(): Promise<ConfirmedTerm[]>;
   listSentAlerts(): Promise<{ termId: string; kind: AlertKind }[]>;
   listOrgRecipients(orgId: string): Promise<string[]>;
@@ -20,7 +20,7 @@ export interface AlertStore {
   releaseClaim(alertId: string): Promise<void>;
 }
 
-export interface SweepDeps {
+export type SweepDeps = {
   store: AlertStore;
   mailer: Mailer;
   today: string;
@@ -46,7 +46,8 @@ export async function runAlertSweep(
 
   for (const { termId, kind } of plan) {
     const term = byId.get(termId);
-    if (!term || term.endDate === null) continue;
+    if (!term) continue;
+    if (term.endDate === null) continue;
     const claimId = await d.store.claimAlert(termId, term.orgId, kind);
     if (claimId === false) {
       out.skipped++;
