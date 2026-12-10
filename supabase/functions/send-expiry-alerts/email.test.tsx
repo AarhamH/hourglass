@@ -25,4 +25,12 @@ describe("renderExpiryEmail", () => {
     expect(m.html).toContain("2026-12-24");
     expect(m.html).toContain("Not legal advice");
   });
+
+  it("renders an expired-and-running alert", async () => {
+    const m = await renderExpiryEmail({ ...base, kind: "expired_running", daysLeft: 0, adCount: 3 });
+    expect(m.subject).toBe("Expired and still running: Summer Reel");
+    expect(m.html).toContain("3 active ads");
+    expect(m.text).toContain("Pause");
+    expect(m.html).toContain("Not legal advice");
+  });
 });
