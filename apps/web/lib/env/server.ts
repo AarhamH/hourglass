@@ -7,6 +7,8 @@ export function supabaseServiceRoleKey(source: EnvSource = process.env): string 
 
 /** Local-only auth bypass. Set by `pnpm dev`; always off in production builds. */
 export function isDevAuthEnabled(source: EnvSource = process.env): boolean {
+  // Literal `process.env.NODE_ENV` so Next inlines it and production bundles drop the dev path.
+  if (process.env.NODE_ENV === "production") return false;
   return source.NODE_ENV !== "production" && source.HOURGLASS_DEV_AUTH === "1";
 }
 
