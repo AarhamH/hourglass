@@ -18,7 +18,7 @@ Run from the repo root. These exist once the scaffold task has landed:
 - `app/`: routes only. A `page.tsx` calls `getSession()` (`lib/session.ts`), loads data via `lib/data/*`, and renders one `components/screens/*` component. Server actions live next to their route and reach components as props (type `FormAction` / `FormStateAction` from `lib/forms.ts`).
 - `components/screens/`: one presentational component per page. `components/<feature>/`: feature UI. `components/common/`: base components (PageHeader, EmptyState, Pill, FileBadge, FormField, NativeSelect, SubmitButton, FormAlert, `stagger()`, tone maps); these may depend only on `ui/`, `brand/` and `common/`. `components/ui/`: vendored shadcn primitives.
 - `lib/`: framework-free logic, never imports UI. Read config only through `lib/env/{public,server}.ts`. Build URLs with `routes` (`lib/routes.ts`). Derive DB types from `Row<"table">` (`lib/db/types.ts`). Read `FormData` with the helpers in `lib/forms.ts`.
-- No `!` assertions and no `as React.CSSProperties`: CSS custom properties are typed in `types/react-css-vars.d.ts`.
+- No `!` assertions outside tests, and no `as React.CSSProperties`: CSS custom properties are typed in `types/react-css-vars.d.ts`.
 
 ## Rules
 - **No AI attribution anywhere.** No `Co-Authored-By` trailers, and no "Generated with Claude Code" or similar text in commits, PR titles, PR bodies or code comments. Commits use the local git identity. Never change `git config user.*`.
