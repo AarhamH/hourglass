@@ -1,0 +1,13 @@
+{
+  // Agent worktrees are full repo copies with their own node_modules.
+  // Watching them exhausts the OS inotify limit and breaks `next dev`.
+  "files.watcherExclude": {
+    "**/.claude/worktrees/**": true,
+    "**/node_modules/**": true,
+    "**/.next/**": true,
+    "**/.turbo/**": true
+  },
+  "search.exclude": {
+    "**/.claude/worktrees": true
+  }
+}
