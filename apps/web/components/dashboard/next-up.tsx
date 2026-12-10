@@ -12,7 +12,7 @@ const URGENT_DAYS = 14;
 export function NextUp({ row }: { row: DatedRow | null }) {
   if (!row) {
     return (
-      <div className="flex w-full max-w-sm items-center gap-4 rounded-xl border bg-card px-5 py-4">
+      <div className="flex w-full max-w-sm items-center gap-4 surface px-5 py-4">
         <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-go-soft text-go">
           ✓
         </span>
@@ -29,7 +29,7 @@ export function NextUp({ row }: { row: DatedRow | null }) {
     <Link
       href={routes.contractReview(row.contractId)}
       className={cn(
-        "group relative flex w-full max-w-sm items-center gap-4 overflow-hidden rounded-xl border bg-card px-5 py-4 transition-colors hover:border-foreground/20",
+        "group relative flex w-full max-w-sm surface-interactive items-center gap-4 overflow-hidden surface px-5 py-4",
         "before:absolute before:inset-y-0 before:left-0 before:w-1",
         urgent ? "before:bg-warn" : "before:bg-iris",
       )}

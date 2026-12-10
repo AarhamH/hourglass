@@ -62,7 +62,7 @@ function Fields() {
         onChange={(e) => setFile(e.target.files?.[0] ?? null)}
       />
       {file ? (
-        <div className="flex items-center gap-4 rounded-xl border bg-card px-5 py-4">
+        <div className="flex items-center gap-4 surface px-5 py-4">
           <FileBadge size="md" />
           <div className="min-w-0 flex-1">
             <p className="truncate font-medium">{file.name}</p>

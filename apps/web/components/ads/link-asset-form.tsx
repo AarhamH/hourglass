@@ -20,7 +20,7 @@ export function LinkAssetForm({
   action: FormAction;
 }) {
   return (
-    <form action={action} className="flex flex-wrap items-end gap-3 rounded-lg border bg-card p-4">
+    <form action={action} className="flex flex-wrap items-end gap-3 surface p-5">
       <input type="hidden" name="adId" value={adId} />
       <FormField htmlFor="assetId" label="Asset" className="min-w-48 flex-1">
         <NativeSelect

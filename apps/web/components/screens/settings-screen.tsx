@@ -36,7 +36,7 @@ export function SettingsScreen({ settings, notice, checkoutAction, portalAction,
           Checkout canceled. Nothing was charged.
         </p>
       ) : null}
-      <PlanCards plan={plan} checkoutAction={checkoutAction} portalAction={portalAction} />
+      <PlanCards plan={plan} assetCount={assetCount} checkoutAction={checkoutAction} portalAction={portalAction} />
       <SlackWebhookForm plan={plan.plan} initialUrl={slackWebhookUrl} action={slackAction} />
     </div>
   );

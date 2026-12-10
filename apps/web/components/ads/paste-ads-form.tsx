@@ -12,7 +12,7 @@ import type { FormStateAction } from "@/lib/forms";
 export function PasteAdsForm({ action }: { action: FormStateAction<PasteAdsState> }) {
   const [state, formAction] = useActionState(action, INITIAL_PASTE_STATE);
   return (
-    <form action={formAction} className="flex flex-col gap-3 rounded-lg border bg-card p-4">
+    <form action={formAction} className="flex flex-col gap-3 surface p-5">
       <FormField htmlFor="ads" label="Paste ads">
         <Textarea
           id="ads"
