@@ -161,9 +161,9 @@ export default tseslint.config(
     },
   },
 
-  // ---- Tests may use non-null assertions and loose fixtures ----
+  // ---- Tests and test helpers may use non-null assertions and loose fixtures ----
   {
-    files: ["**/*.test.ts", "**/*.test.tsx"],
+    files: ["**/*.test.ts", "**/*.test.tsx", `${WEB}/test/**/*.ts`],
     rules: {
       "@typescript-eslint/no-non-null-assertion": "off",
       "@typescript-eslint/no-unsafe-assignment": "off",
