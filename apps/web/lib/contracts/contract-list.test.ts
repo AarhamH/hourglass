@@ -34,6 +34,11 @@ describe("buildContractList", () => {
     expect(list[2]?.review).toEqual({ label: "All confirmed", tone: "go" });
   });
 
+  it("treats a blank creator name as missing", () => {
+    const [item] = buildContractList({ contracts: [contract("a")], creators: [{ id: "cr1", name: "" }], terms: [] });
+    expect(item?.creatorName).toBeNull();
+  });
+
   it("rejects an extraction status the database would not allow", () => {
     expect(() =>
       buildContractList({ contracts: [contract("x", "weird")], creators: [], terms: [] }),

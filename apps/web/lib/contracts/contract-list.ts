@@ -41,7 +41,8 @@ export function buildContractList({ contracts, creators, terms }: ContractListIn
     return {
       id: c.id,
       fileName: c.file_name,
-      creatorName: c.creator_id ? (creatorName.get(c.creator_id) ?? null) : null,
+      // `||` on purpose: a blank name renders as the "–" placeholder, like a missing one.
+      creatorName: (c.creator_id && creatorName.get(c.creator_id)) || null,
       createdAt: c.created_at,
       extractionStatus,
       termCount: total,
