@@ -1,18 +1,13 @@
 import { daysUntil, getRightsStatus, type RightsStatus } from "@hourglass/core";
+import type { Row } from "@/lib/db/types";
 
-export type AssetInput = { id: string; name: string; contract_id: string; creator_id: string | null };
-export type TermInput = {
-  id: string;
-  contract_id: string;
-  asset_id: string | null;
-  usage_type: string;
-  channels: string[];
-  start_date: string | null;
-  end_date: string | null;
-  confirmed_at: string | null;
-};
-export type CreatorInput = { id: string; name: string; handle: string | null };
-export type ContractInput = { id: string; creator_id: string | null };
+export type AssetInput = Pick<Row<"assets">, "id" | "name" | "contract_id" | "creator_id">;
+export type TermInput = Pick<
+  Row<"rights_terms">,
+  "id" | "contract_id" | "asset_id" | "usage_type" | "channels" | "start_date" | "end_date" | "confirmed_at"
+>;
+export type CreatorInput = Pick<Row<"creators">, "id" | "name" | "handle">;
+export type ContractInput = Pick<Row<"contracts">, "id" | "creator_id">;
 
 export type DashboardRow = {
   key: string;
@@ -30,7 +25,16 @@ export type DashboardRow = {
   contractId: string;
 };
 
+/** A row whose term is confirmed and has an end date, so `daysLeft` is known. */
+export type DatedRow = DashboardRow & { confirmed: true; daysLeft: number };
+
+export function isConfirmedWithEndDate(row: DashboardRow): row is DatedRow {
+  return row.confirmed && row.daysLeft !== null;
+}
+
 export type StatusFilter = "all" | "ok" | "expiring" | "expired" | "unconfirmed";
+
+export type StatusCounts = { expired: number; expiring: number; ok: number };
 
 export function buildDashboardRows({
   assets,
@@ -118,7 +122,7 @@ export function matchesStatus(row: DashboardRow, filter: StatusFilter): boolean 
   return row.confirmed && row.status === filter;
 }
 
-export function summarize(rows: DashboardRow[]): { expired: number; expiring: number; ok: number } {
+export function summarize(rows: DashboardRow[]): StatusCounts {
   const out = { expired: 0, expiring: 0, ok: 0 };
   for (const r of rows) {
     if (!r.confirmed) continue;
@@ -127,4 +131,23 @@ export function summarize(rows: DashboardRow[]): { expired: number; expiring: nu
     else if (r.status === "ok") out.ok++;
   }
   return out;
+}
+
+/** The confirmed term that ends soonest (today or later), if any. */
+export function nextToExpire(rows: DashboardRow[]): DatedRow | null {
+  return (
+    rows
+      .filter(isConfirmedWithEndDate)
+      .filter((r) => r.daysLeft >= 0)
+      .sort((a, b) => a.daysLeft - b.daysLeft)[0] ?? null
+  );
+}
+
+/** Share of the licence term still remaining, 0..1. Null when dates are missing. */
+export function remainingShare(start: string | null, end: string | null, today: Date = new Date()): number | null {
+  if (!start || !end) return null;
+  const s = Date.parse(start);
+  const e = Date.parse(end);
+  if (Number.isNaN(s) || Number.isNaN(e) || e <= s) return null;
+  return Math.min(1, Math.max(0, (e - today.getTime()) / (e - s)));
 }
