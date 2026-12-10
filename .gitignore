@@ -32,3 +32,17 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+!.env.example
+
+# Node
+node_modules/
+.next/
+.turbo/
+dist/
+coverage/
+.env*.local
+*.tsbuildinfo
+.vercel/
+supabase/.temp/
+supabase/.branches/
+next-env.d.ts
