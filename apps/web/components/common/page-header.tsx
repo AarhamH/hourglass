@@ -1,0 +1,40 @@
+import type { ReactNode } from "react";
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "@/lib/utils";
+
+const pageHeader = cva("rise flex flex-wrap items-end justify-between", {
+  variants: {
+    variant: {
+      default: "gap-4",
+      /** Top-level overview pages: ruled off from the content below, larger lead text. */
+      hero: "gap-x-8 gap-y-6 border-b pb-8",
+    },
+  },
+  defaultVariants: { variant: "default" },
+});
+
+export type PageHeaderProps = VariantProps<typeof pageHeader> & {
+  title: ReactNode;
+  /** Small line above the title (counts, breadcrumbs, dates). */
+  eyebrow?: ReactNode;
+  description?: ReactNode;
+  /** Right-aligned content: buttons, forms, summary cards. */
+  actions?: ReactNode;
+  className?: string;
+};
+
+/** The title block at the top of every signed-in page. */
+export function PageHeader({ title, eyebrow, description, actions, variant, className }: PageHeaderProps) {
+  return (
+    <header className={cn(pageHeader({ variant }), className)}>
+      <div className={variant === "hero" ? "space-y-3" : "space-y-2"}>
+        {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
+        <h1 className="text-5xl">{title}</h1>
+        {description ? (
+          <p className={cn("max-w-xl text-muted-foreground", variant === "hero" && "text-lg")}>{description}</p>
+        ) : null}
+      </div>
+      {actions}
+    </header>
+  );
+}
