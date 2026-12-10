@@ -2,22 +2,24 @@
 
 import { randomUUID } from "node:crypto";
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
-import { getCurrentOrg } from "@/lib/auth/current-org";
-import { getExtractor } from "@/lib/extraction";
-import { validateContractFile } from "@/lib/contracts/validate-upload";
 import { persistExtraction, supabaseExtractionDb } from "@/lib/contracts/persist-extraction";
+import { CONTRACT_FILE_FIELD, validateContractFile } from "@/lib/contracts/validate-upload";
+import { getExtractor } from "@/lib/extraction";
+import { formFile } from "@/lib/forms";
+import { routes } from "@/lib/routes";
+import { getSession } from "@/lib/session";
+
+const STORAGE_BUCKET = "contracts";
 
 function fail(message: string): never {
-  redirect(`/contracts?error=${encodeURIComponent(message)}`);
+  redirect(routes.contractsWithError(message));
 }
 
 export async function uploadContract(formData: FormData): Promise<void> {
-  const supabase = await createClient();
-  const { userId, orgId } = await getCurrentOrg(supabase);
+  const { supabase, userId, orgId } = await getSession();
 
-  const file = formData.get("file");
-  if (!(file instanceof File)) return fail("No file provided.");
+  const file = formFile(formData, CONTRACT_FILE_FIELD);
+  if (!file) fail("No file provided.");
   const bytes = new Uint8Array(await file.arrayBuffer());
   const check = validateContractFile({
     name: file.name,
@@ -25,14 +27,14 @@ export async function uploadContract(formData: FormData): Promise<void> {
     size: file.size,
     firstBytes: bytes.slice(0, 8),
   });
-  if (!check.ok) return fail(check.error);
+  if (!check.ok) fail(check.error);
 
   const contractId = randomUUID();
   const storagePath = `${orgId}/${contractId}.pdf`;
   const { error: upErr } = await supabase.storage
-    .from("contracts")
+    .from(STORAGE_BUCKET)
     .upload(storagePath, bytes, { contentType: "application/pdf", upsert: false });
-  if (upErr) return fail("Upload failed.");
+  if (upErr) fail("Upload failed.");
 
   const { error: insErr } = await supabase.from("contracts").insert({
     id: contractId,
@@ -43,8 +45,8 @@ export async function uploadContract(formData: FormData): Promise<void> {
     uploaded_by: userId,
   });
   if (insErr) {
-    await supabase.storage.from("contracts").remove([storagePath]);
-    return fail("Could not save contract.");
+    await supabase.storage.from(STORAGE_BUCKET).remove([storagePath]);
+    fail("Could not save contract.");
   }
 
   try {
@@ -52,7 +54,7 @@ export async function uploadContract(formData: FormData): Promise<void> {
     await persistExtraction(supabaseExtractionDb(supabase), { orgId, contractId, extraction });
   } catch {
     await supabase.from("contracts").update({ extraction_status: "failed" }).eq("id", contractId);
-    return fail("Term extraction failed. The file was saved.");
+    fail("Term extraction failed. The file was saved.");
   }
-  redirect(`/contracts/${contractId}/review`);
+  redirect(routes.contractReview(contractId));
 }
