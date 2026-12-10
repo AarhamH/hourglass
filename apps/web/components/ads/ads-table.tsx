@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { stagger } from "@/components/common/motion";
+import { AdRightsBadge } from "@/components/ads/ad-rights-badge";
 import { Pill } from "@/components/common/pill";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { AdListItem } from "@/lib/data/ads";
@@ -17,6 +18,7 @@ export function AdsTable({ ads }: { ads: AdListItem[] }) {
             <TableHead className="hidden md:table-cell">Creative ID</TableHead>
             <TableHead className="hidden sm:table-cell">Handle</TableHead>
             <TableHead>Status</TableHead>
+            <TableHead>Rights</TableHead>
             <TableHead className="text-right">Links</TableHead>
           </TableRow>
         </TableHeader>
@@ -37,6 +39,9 @@ export function AdsTable({ ads }: { ads: AdListItem[] }) {
               </TableCell>
               <TableCell>
                 <Pill tone="muted">{ad.status}</Pill>
+              </TableCell>
+              <TableCell>
+                <AdRightsBadge status={ad.rightsStatus} />
               </TableCell>
               <TableCell className="text-right tabular-nums">{ad.linkCount}</TableCell>
             </TableRow>

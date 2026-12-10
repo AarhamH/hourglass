@@ -9,7 +9,7 @@ vi.mock("@/lib/session", () => ({
   getSession: async () => ({ supabase: db, orgId: "o1", userId: "u1", orgName: null, email: "a@b.c" }),
 }));
 
-import { pasteAds } from "./actions";
+import { autoLinkByHandle, pasteAds } from "./actions";
 
 const PREV = { ok: false, saved: 0, errors: [] };
 function form(text: string): FormData {
@@ -57,5 +57,35 @@ describe("pasteAds", () => {
     const state = await pasteAds(PREV, form("12345"));
     expect(state).toMatchObject({ ok: false, message: "Could not save ads." });
     expect(revalidatePath).not.toHaveBeenCalled();
+  });
+});
+
+describe("autoLinkByHandle", () => {
+  const seed = (extra: Record<string, { data: unknown; error: null }[]> = {}) =>
+    fakeSupabase({
+      ads: [{ data: [{ id: "a1", partnership_handle: "@Jane.Doe" }], error: null }],
+      assets: [{ data: [{ id: "s1", creator_id: "c1" }], error: null }],
+      creators: [{ data: [{ id: "c1", handle: "jane.doe" }], error: null }],
+      ...extra,
+    });
+
+  it("upserts planned links ignoring duplicates, audits and reports the count", async () => {
+    db = seed();
+    const state = await autoLinkByHandle({ ok: false }, new FormData());
+    expect(state).toEqual({ ok: true, message: "Linked 1 ad" });
+    const call = db.calls.find((c) => c.ops.some(([o]) => o === "upsert"));
+    expect(call?.ops.find(([o]) => o === "upsert")?.[1]).toEqual([
+      [{ org_id: "o1", ad_id: "a1", asset_id: "s1", match_method: "handle", confidence: 0.9, linked_by: "u1" }],
+      { onConflict: "ad_id,asset_id", ignoreDuplicates: true },
+    ]);
+    expect(db.calls.some((c) => c.table === "audit_log")).toBe(true);
+    expect(revalidatePath).toHaveBeenCalledWith("/ads");
+  });
+
+  it("creates nothing when the links already exist", async () => {
+    db = seed({ ad_asset_links: [{ data: [{ ad_id: "a1", asset_id: "s1" }], error: null }] });
+    const state = await autoLinkByHandle({ ok: false }, new FormData());
+    expect(state).toEqual({ ok: true, message: "Linked 0 ads" });
+    expect(db.calls.some((c) => c.ops.some(([o]) => o === "upsert"))).toBe(false);
   });
 });

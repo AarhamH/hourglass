@@ -13,7 +13,7 @@ const ad = (id: string) => ({
   creative_id: null,
   partnership_handle: null,
   name: null,
-  status: "unlinked",
+  status: "active",
 });
 
 describe("loadAds", () => {
@@ -30,7 +30,7 @@ describe("loadAds", () => {
         },
       ],
     });
-    const ads = await loadAds(session(db));
+    const ads = await loadAds(session(db), "2026-06-01");
     expect(ads.map((a) => [a.id, a.linkCount])).toEqual([
       ["a1", 2],
       ["a2", 0],
@@ -39,8 +39,21 @@ describe("loadAds", () => {
     expect(db.calls[0]?.ops).toContainEqual(["order", ["created_at", { ascending: false }]]);
   });
 
+  it("flags active ads on lapsed terms as expired and running, paused ones as expired", async () => {
+    const run = async (status: string) => {
+      const db = fakeSupabase({
+        ads: [{ data: [{ ...ad("a1"), status }, ad("a2")], error: null }],
+        ad_asset_links: [{ data: [{ id: "l1", ad_id: "a1", asset_id: "s1" }], error: null }],
+        rights_terms: [{ data: [{ asset_id: "s1", end_date: "2026-05-01" }], error: null }],
+      });
+      return (await loadAds(session(db), "2026-06-01")).map((a) => a.rightsStatus);
+    };
+    expect(await run("active")).toEqual(["expired_running", "unlinked"]);
+    expect(await run("paused")).toEqual(["expired", "unlinked"]);
+  });
+
   it("throws on a query error", async () => {
     const db = fakeSupabase({ ads: [{ data: null, error: { message: "boom" } }] });
-    await expect(loadAds(session(db))).rejects.toThrow("Failed to load ads: boom");
+    await expect(loadAds(session(db), "2026-06-01")).rejects.toThrow("Failed to load ads: boom");
   });
 });
