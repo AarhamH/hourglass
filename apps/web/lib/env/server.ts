@@ -23,3 +23,40 @@ export function extractorConfig(source: EnvSource = process.env): ExtractorConfi
   }
   throw new Error(`Unknown EXTRACTOR "${kind}" (expected "fixture" or "anthropic")`);
 }
+
+export type BillingConfig =
+  | { kind: "fixture" }
+  | {
+      kind: "stripe";
+      secretKey: string;
+      webhookSecret: string;
+      prices: Record<"starter" | "growth" | "agency", string>;
+    };
+
+export function billingConfig(source: EnvSource = process.env): BillingConfig {
+  const kind = source.BILLING;
+  if (!kind || kind === "fixture") return { kind: "fixture" };
+  if (kind === "stripe") {
+    const env = readEnv(
+      {
+        STRIPE_SECRET_KEY: nonEmpty,
+        STRIPE_WEBHOOK_SECRET: nonEmpty,
+        STRIPE_PRICE_STARTER: nonEmpty,
+        STRIPE_PRICE_GROWTH: nonEmpty,
+        STRIPE_PRICE_AGENCY: nonEmpty,
+      },
+      source,
+    );
+    return {
+      kind,
+      secretKey: env.STRIPE_SECRET_KEY,
+      webhookSecret: env.STRIPE_WEBHOOK_SECRET,
+      prices: {
+        starter: env.STRIPE_PRICE_STARTER,
+        growth: env.STRIPE_PRICE_GROWTH,
+        agency: env.STRIPE_PRICE_AGENCY,
+      },
+    };
+  }
+  throw new Error(`Unknown BILLING "${kind}" (expected "fixture" or "stripe")`);
+}
