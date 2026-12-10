@@ -1,6 +1,17 @@
 import { Pill } from "@/components/common/pill";
+import { SubmitButton } from "@/components/common/submit-button";
 import { STATUS_TONE } from "@/components/common/tone";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import type { AdLink } from "@/lib/data/ad-detail";
 import type { FormAction } from "@/lib/forms";
 
@@ -11,7 +22,7 @@ const METHOD_LABEL: Record<AdLink["method"], string> = {
   manual: "Manual",
 };
 
-/** Assets an ad is linked to, with how each link was made and an unlink button. */
+/** Assets an ad is linked to, with how each link was made and an unlink button that asks first. */
 export function AdLinksList({
   adId,
   links,
@@ -35,13 +46,36 @@ export function AdLinksList({
           </div>
           <div className="flex items-center gap-3">
             <Pill tone={STATUS_TONE[link.status]}>{link.status}</Pill>
-            <form action={unlinkAction}>
-              <input type="hidden" name="adId" value={adId} />
-              <input type="hidden" name="assetId" value={link.assetId} />
-              <Button type="submit" variant="outline" size="sm">
-                Unlink
-              </Button>
-            </form>
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button variant="outline" size="sm">
+                  Unlink
+                </Button>
+              </DialogTrigger>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>Unlink {link.assetName}?</DialogTitle>
+                  <DialogDescription>
+                    This ad will no longer be checked against {link.assetName}&apos;s usage rights. You can link it
+                    again at any time.
+                  </DialogDescription>
+                </DialogHeader>
+                <form action={unlinkAction}>
+                  <input type="hidden" name="adId" value={adId} />
+                  <input type="hidden" name="assetId" value={link.assetId} />
+                  <DialogFooter>
+                    <DialogClose asChild>
+                      <Button type="button" variant="outline">
+                        Cancel
+                      </Button>
+                    </DialogClose>
+                    <SubmitButton variant="destructive" pendingLabel="Unlinking">
+                      Unlink
+                    </SubmitButton>
+                  </DialogFooter>
+                </form>
+              </DialogContent>
+            </Dialog>
           </div>
         </li>
       ))}
