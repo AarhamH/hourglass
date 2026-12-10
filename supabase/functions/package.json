@@ -1,0 +1,23 @@
+{
+  "name": "@hourglass/functions",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@hourglass/core": "workspace:*",
+    "@react-email/components": "^1.0.12",
+    "@react-email/render": "^2.3.1",
+    "react": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "eslint": "^10.16.0",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
