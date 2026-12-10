@@ -266,6 +266,32 @@
 .group:hover .mark-grain {
   animation: grain-fall 0.9s var(--ease-out-soft) infinite;
 }
+.mark-glass {
+  transform-origin: center;
+}
+.group:hover > .mark-glass {
+  animation: glass-tilt 0.7s var(--ease-out-soft);
+}
+.mark-sand {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 0.9s var(--ease-out-soft);
+}
+.group:hover .mark-sand {
+  transform: scale(0.82);
+}
+@keyframes glass-tilt {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  35% {
+    transform: rotate(-12deg);
+  }
+  70% {
+    transform: rotate(5deg);
+  }
+}
 
 .sandglass {
   transform-box: fill-box;
