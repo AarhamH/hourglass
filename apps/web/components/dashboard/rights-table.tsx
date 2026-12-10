@@ -15,7 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { StatusBadge } from "@/components/dashboard/status-badge";
 import {
-  compareDaysLeft,
+  compareDefault,
   matchesStatus,
   matchesText,
   type DashboardRow,
@@ -64,7 +64,7 @@ const columns: ColumnDef<DashboardRow>[] = [
     header: "Days left",
     accessorFn: (r) => r.daysLeft,
     cell: ({ row }) => row.original.daysLeft ?? "-",
-    sortingFn: (a, b) => compareDaysLeft(a.original.daysLeft, b.original.daysLeft),
+    sortingFn: (a, b) => compareDefault(a.original, b.original),
     sortUndefined: "last",
   },
   {
@@ -88,6 +88,7 @@ export function RightsTable({ rows }: { rows: DashboardRow[] }) {
     [rows, text, status],
   );
 
+  // eslint-disable-next-line react-hooks/incompatible-library
   const table = useReactTable({
     data,
     columns,

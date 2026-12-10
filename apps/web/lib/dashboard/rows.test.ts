@@ -76,6 +76,17 @@ describe("sort and filter helpers", () => {
       .map((r) => r.key);
     expect(sorted).toEqual(["a2:z", "a1:x", "a1:y"]);
   });
+  it("default sort puts unconfirmed and no-end-date rows after confirmed ones", () => {
+    const sorted = build([
+      term({ id: "u", asset_id: "a1", end_date: "2026-06-01", confirmed_at: null }),
+      term({ id: "n", asset_id: "a1", end_date: null }),
+      term({ id: "c", asset_id: "a1", end_date: "2026-12-01" }),
+    ])
+      .filter((r) => r.assetId === "a1")
+      .sort(compareDefault)
+      .map((r) => r.key);
+    expect(sorted).toEqual(["a1:c", "a1:n", "a1:u"]);
+  });
   it("filters by status", () => {
     expect(rows.filter((r) => matchesStatus(r, "unconfirmed")).map((r) => r.key)).toContain("a1:y");
     expect(rows.filter((r) => matchesStatus(r, "expired"))).toHaveLength(0);
