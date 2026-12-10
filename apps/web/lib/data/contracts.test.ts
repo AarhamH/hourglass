@@ -24,23 +24,31 @@ const term = (id: string, confirmed_by: string | null) => ({
   confirmed_at: null,
 });
 
+const C1 = "11111111-1111-4111-8111-111111111111";
+
 describe("loadContractReview", () => {
   it("returns null for a contract outside the org", async () => {
     const db = fakeSupabase({ contracts: [{ data: null, error: null }] });
-    expect(await loadContractReview(session(db), "c1")).toBeNull();
+    expect(await loadContractReview(session(db), C1)).toBeNull();
+  });
+
+  it("returns null for a malformed id without querying", async () => {
+    const db = fakeSupabase({});
+    expect(await loadContractReview(session(db), "not-a-uuid")).toBeNull();
+    expect(db.calls).toHaveLength(0);
   });
 
   it("joins creator, assets and confirmer emails, scoped to the org", async () => {
     const db = fakeSupabase({
-      contracts: [{ data: { id: "c1", file_name: "a.pdf", creator_id: "cr1" }, error: null }],
+      contracts: [{ data: { id: C1, file_name: "a.pdf", creator_id: "cr1" }, error: null }],
       creators: [{ data: { name: "Maya", handle: "@maya" }, error: null }],
       assets: [{ data: [{ id: "a1", name: "Video" }], error: null }],
       rights_terms: [{ data: [term("t1", "u1"), term("t2", null)], error: null }],
       members: [{ data: [{ user_id: "u1", email: "u1@x.com" }], error: null }],
     });
-    const review = await loadContractReview(session(db), "c1");
+    const review = await loadContractReview(session(db), C1);
     expect(review).toMatchObject({
-      contract: { id: "c1", file_name: "a.pdf" },
+      contract: { id: C1, file_name: "a.pdf" },
       creator: { name: "Maya", handle: "@maya" },
       assets: [{ id: "a1", name: "Video" }],
       unconfirmedCount: 1,
@@ -53,9 +61,9 @@ describe("loadContractReview", () => {
 
   it("surfaces query errors instead of rendering partial data", async () => {
     const db = fakeSupabase({
-      contracts: [{ data: { id: "c1", file_name: "a.pdf", creator_id: null }, error: null }],
+      contracts: [{ data: { id: C1, file_name: "a.pdf", creator_id: null }, error: null }],
       rights_terms: [{ data: null, error: { message: "boom" } }],
     });
-    await expect(loadContractReview(session(db), "c1")).rejects.toThrow("boom");
+    await expect(loadContractReview(session(db), C1)).rejects.toThrow("boom");
   });
 });

@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { buildContractList, type ContractListItem } from "@/lib/contracts/contract-list";
 import type { Row } from "@/lib/db/types";
 import type { Session } from "@/lib/session";
@@ -57,6 +58,8 @@ export async function loadContractReview(
   { supabase, orgId }: Session,
   contractId: string,
 ): Promise<ContractReview | null> {
+  // A malformed id can't match any contract; Postgres would reject it as invalid uuid input.
+  if (!z.uuid().safeParse(contractId).success) return null;
   const label = "Failed to load contract review";
   const contract = unwrapMaybe(
     await supabase
