@@ -6,6 +6,7 @@ export const routes = {
   contracts: "/contracts",
   newContract: "/contracts/new",
   ads: "/ads",
+  settings: "/settings",
   signOut: "/auth/signout",
   authCallback: "/auth/callback",
   adDetail: (id: string): string => `/ads/${id}`,

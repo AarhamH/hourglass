@@ -1,6 +1,6 @@
 // Minimal chainable stand-in for the Supabase query builder, for loader and action tests.
 // Each `from(table)` call resolves to the next queued result for that table.
-type Result = { data: unknown; error: { message: string } | null };
+type Result = { data: unknown; error: { message: string } | null; count?: number | null };
 
 export type FakeSupabase = ReturnType<typeof fakeSupabase>;
 
