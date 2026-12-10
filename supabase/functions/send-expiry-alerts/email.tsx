@@ -1,0 +1,50 @@
+import * as React from "react";
+import { Body, Button, Container, Head, Heading, Html, Text } from "@react-email/components";
+import { render } from "@react-email/render";
+import type { AlertKind } from "@hourglass/core";
+
+export interface ExpiryAlertProps {
+  kind: AlertKind;
+  assetName: string;
+  creatorName: string;
+  endDate: string;
+  daysLeft: number;
+  dashboardUrl: string;
+}
+
+export const NOT_LEGAL_ADVICE = "Not legal advice. Always check the original contract.";
+
+export function expirySubject(kind: AlertKind, assetName: string, daysLeft: number): string {
+  if (kind === "expired") return `Usage rights for ${assetName} have expired`;
+  return `Usage rights for ${assetName} expire in ${daysLeft} ${daysLeft === 1 ? "day" : "days"}`;
+}
+
+function headline(p: ExpiryAlertProps): string {
+  return p.kind === "expired"
+    ? `Rights for ${p.assetName} by ${p.creatorName} expired on ${p.endDate}.`
+    : `Rights for ${p.assetName} by ${p.creatorName} end on ${p.endDate}.`;
+}
+
+export function ExpiryAlertEmail(p: ExpiryAlertProps) {
+  return (
+    <Html>
+      <Head />
+      <Body style={{ fontFamily: "sans-serif" }}>
+        <Container>
+          <Heading as="h2">{expirySubject(p.kind, p.assetName, p.daysLeft)}</Heading>
+          <Text>{headline(p)}</Text>
+          <Button href={p.dashboardUrl}>Open dashboard</Button>
+          <Text style={{ color: "#666", fontSize: 12 }}>{NOT_LEGAL_ADVICE}</Text>
+        </Container>
+      </Body>
+    </Html>
+  );
+}
+
+export async function renderExpiryEmail(
+  p: ExpiryAlertProps,
+): Promise<{ subject: string; html: string; text: string }> {
+  const el = <ExpiryAlertEmail {...p} />;
+  const [html, text] = await Promise.all([render(el), render(el, { plainText: true })]);
+  return { subject: expirySubject(p.kind, p.assetName, p.daysLeft), html, text };
+}

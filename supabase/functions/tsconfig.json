@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "allowImportingTsExtensions": true, "noEmit": true, "jsx": "react-jsx", "types": [] },
+  "include": ["send-expiry-alerts", "vitest.config.ts"],
+  "exclude": ["**/index.ts", "node_modules"]
+}

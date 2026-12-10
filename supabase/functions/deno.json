@@ -1,0 +1,11 @@
+{
+  "imports": {
+    "@hourglass/core": "../../packages/core/src/index.ts",
+    "react": "npm:react@^19.3.1",
+    "react/jsx-runtime": "npm:react@^19.3.1/jsx-runtime",
+    "@react-email/components": "npm:@react-email/components@^1.0.12",
+    "@react-email/render": "npm:@react-email/render@^2.3.1",
+    "@supabase/supabase-js": "npm:@supabase/supabase-js@^2"
+  },
+  "compilerOptions": { "jsx": "react-jsx", "jsxImportSource": "react" }
+}
