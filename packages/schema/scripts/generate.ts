@@ -2,11 +2,15 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { type JsonSchema, jsonSchemaToZod } from "json-schema-to-zod";
 
-export type SchemaName = "rights-extraction" | "meta-selectors";
+export type SchemaName =
+  "rights-extraction" | "meta-selectors" | "jobs/extract-contract" | "jobs/hash-asset" | "jobs/snapshot-audit";
 
 const exportNames: Record<SchemaName, string> = {
   "rights-extraction": "rightsExtractionGenerated",
   "meta-selectors": "metaSelectorsGenerated",
+  "jobs/extract-contract": "extractContractJobGenerated",
+  "jobs/hash-asset": "hashAssetJobGenerated",
+  "jobs/snapshot-audit": "snapshotAuditJobGenerated",
 };
 
 export function generateSource(name: SchemaName = "rights-extraction"): string {
@@ -19,6 +23,9 @@ export function generateSource(name: SchemaName = "rights-extraction"): string {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   for (const name of Object.keys(exportNames) as SchemaName[]) {
-    writeFileSync(new URL(`../src/generated/${name}.ts`, import.meta.url), generateSource(name));
+    writeFileSync(
+      new URL(`../src/generated/${name.replace("jobs/", "job-")}.ts`, import.meta.url),
+      generateSource(name),
+    );
   }
 }

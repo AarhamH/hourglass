@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RightsExtraction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["creator", "assets", "terms"],
+  "properties": {
+    "creator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "handle"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "handle": { "type": ["string", "null"] }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": { "name": { "type": "string" } }
+      }
+    },
+    "terms": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "usage_type",
+          "channels",
+          "start_date",
+          "end_date",
+          "exclusivity",
+          "exclusivity_scope",
+          "fee_basis",
+          "asset_name",
+          "source_quote",
+          "source_page"
+        ],
+        "properties": {
+          "usage_type": { "type": "string", "enum": ["organic", "paid", "whitelisting"] },
+          "channels": { "type": "array", "items": { "type": "string" } },
+          "start_date": { "type": ["string", "null"], "format": "date" },
+          "end_date": { "type": ["string", "null"], "format": "date" },
+          "exclusivity": { "type": "boolean" },
+          "exclusivity_scope": { "type": ["string", "null"] },
+          "fee_basis": { "type": ["string", "null"] },
+          "asset_name": { "type": ["string", "null"] },
+          "source_quote": { "type": "string", "minLength": 1 },
+          "source_page": { "type": "integer", "minimum": 1 }
+        }
+      }
+    }
+  }
+}

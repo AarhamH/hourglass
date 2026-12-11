@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SnapshotAuditJob",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["org_id", "requested_by"],
+  "properties": {
+    "org_id": { "type": "string", "format": "uuid" },
+    "requested_by": { "type": ["string", "null"], "format": "uuid" }
+  }
+}

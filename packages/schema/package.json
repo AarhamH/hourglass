@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "generate": "tsx scripts/generate.ts"
+    "generate": "tsx scripts/generate.ts",
+    "generate:go": "bash scripts/generate-go.sh"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
