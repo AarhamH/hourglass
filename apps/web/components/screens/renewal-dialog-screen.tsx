@@ -8,9 +8,10 @@ import {
 } from "@/components/renewals/renewal-body";
 
 /** The renewal draft opened from the dashboard, shown as a dialog over it. */
-export function RenewalDialogScreen(props: RenewalBodyProps) {
+export function RenewalDialogScreen({ path, ...props }: RenewalBodyProps & { path: string }) {
   return (
     <RouteDialog
+      path={path}
       size="lg"
       title={renewalTitle(props.context)}
       description={`${renewalEyebrow(props.context)} · ${RENEWAL_DESCRIPTION}`}
