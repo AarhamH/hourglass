@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ExtractContractJob",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_id", "org_id", "storage_path"],
+  "properties": {
+    "contract_id": { "type": "string", "format": "uuid" },
+    "org_id": { "type": "string", "format": "uuid" },
+    "storage_path": { "type": "string", "minLength": 1 }
+  }
+}
