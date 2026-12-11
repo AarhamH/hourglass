@@ -18,7 +18,7 @@ const tables = [...sql.matchAll(/create table (?:if not exists )?public\.(\w+)\s
 
 describe("migrations", () => {
   it("finds tables", () => {
-    expect(tables.length).toBeGreaterThanOrEqual(11);
+    expect(tables.length).toBeGreaterThanOrEqual(12);
   });
 
   for (const { name, body } of tables) {
@@ -56,6 +56,32 @@ describe("migrations", () => {
 
   it("allows expired_running alerts", () => {
     expect(sql).toContain("'expired_running'");
+  });
+
+  it("creates the three pgmq queues", () => {
+    for (const q of ["extract_contract", "hash_asset", "snapshot_audit"]) {
+      expect(sql).toContain(`pgmq.create('${q}')`);
+    }
+  });
+
+  it("asset_hashes is unique per frame and stores a bigint hash", () => {
+    const body = tables.find((t) => t.name === "asset_hashes")?.body ?? "";
+    expect(body).toMatch(/unique\s*\(asset_id,\s*frame_index\)/i);
+    expect(body).toMatch(/hash\s+bigint\s+not null/i);
+  });
+
+  for (const fn of ["enqueue_contract_extraction", "enqueue_asset_hash", "enqueue_audit_snapshot"]) {
+    it(`${fn} is security definer and checks membership`, () => {
+      const m = new RegExp(`create function public\\.${fn}\\([\\s\\S]*?\\n\\$\\$;`, "i").exec(sql);
+      expect(m).not.toBeNull();
+      expect(m?.[0]).toMatch(/security definer/i);
+      expect(m?.[0]).toContain("is_org_member");
+    });
+  }
+
+  it("match_asset_hashes uses hamming distance on 64 bits", () => {
+    expect(sql).toContain("bit_count(");
+    expect(sql).toContain("::bit(64)");
   });
 
   it("database.types.ts lists every table", () => {

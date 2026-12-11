@@ -129,6 +129,7 @@ export type Database = {
           contract_id: string
           creator_id: string | null
           name: string
+          video_path: string | null
         }
         Insert: {
           id?: string
@@ -137,6 +138,7 @@ export type Database = {
           contract_id: string
           creator_id?: string | null
           name: string
+          video_path?: string | null
         }
         Update: {
           id?: string
@@ -145,6 +147,34 @@ export type Database = {
           contract_id?: string
           creator_id?: string | null
           name?: string
+          video_path?: string | null
+        }
+        Relationships: []
+      }
+      asset_hashes: {
+        Row: {
+          id: string
+          created_at: string
+          org_id: string
+          asset_id: string
+          frame_index: number
+          hash: number
+        }
+        Insert: {
+          id?: string
+          created_at?: string
+          org_id: string
+          asset_id: string
+          frame_index: number
+          hash: number
+        }
+        Update: {
+          id?: string
+          created_at?: string
+          org_id?: string
+          asset_id?: string
+          frame_index?: number
+          hash?: number
         }
         Relationships: []
       }
@@ -379,6 +409,22 @@ export type Database = {
     }
     Views: { [_ in never]: never }
     Functions: {
+      enqueue_contract_extraction: {
+        Args: { p_contract_id: string }
+        Returns: number
+      }
+      enqueue_asset_hash: {
+        Args: { p_asset_id: string; p_video_path: string }
+        Returns: number
+      }
+      enqueue_audit_snapshot: {
+        Args: { p_org_id: string }
+        Returns: number
+      }
+      match_asset_hashes: {
+        Args: { p_org_id: string; p_hashes: number[]; p_max_distance?: number }
+        Returns: { asset_id: string; best_distance: number; matched_frames: number }[]
+      }
       is_org_member: {
         Args: { p_org: string }
         Returns: boolean
