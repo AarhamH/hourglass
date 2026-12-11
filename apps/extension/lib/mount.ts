@@ -11,6 +11,11 @@ if (typeof customElements !== "undefined" && !customElements.get("hg-root")) {
 }
 
 const islands = new WeakMap<Element, Island>();
+const live = new Set<Island>();
+
+export function unmountAll(): void {
+  for (const island of [...live]) island.unmount();
+}
 
 export function mountIsland(anchor: Element, node: ReactNode, opts: { position: MountPosition }): Island {
   const existing = islands.get(anchor);
@@ -35,10 +40,12 @@ export function mountIsland(anchor: Element, node: ReactNode, opts: { position: 
       host.remove();
       anchor.removeAttribute("data-hg-mounted");
       islands.delete(anchor);
+      live.delete(island);
     },
   };
   anchor.setAttribute("data-hg-mounted", "");
   islands.set(anchor, island);
+  live.add(island);
   island.update(node);
   return island;
 }
