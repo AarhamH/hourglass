@@ -6,8 +6,8 @@ import { detectPage, scanAdLibrary, scanAdsManager } from "./scan";
 describe("scan", () => {
   it("scans the ad library fixture", () => {
     const ads = scanAdLibrary(loadFixture("ad-library.html"), cfg);
-    expect(ads.map((a) => a.adId)).toEqual(["1001", "1002", "1003"]);
-    expect(ads.map((a) => a.isPartnership)).toEqual([true, false, true]);
+    expect(ads.map((a) => a.adId)).toEqual(["1001", "1002", "1003", "1004"]);
+    expect(ads.map((a) => a.isPartnership)).toEqual([true, false, true, false]);
     expect(ads[0]?.startedRunningText).toBe("3 Mar 2026");
     expect(ads[1]?.startedRunningText).toBe("12 Jan 2026");
   });

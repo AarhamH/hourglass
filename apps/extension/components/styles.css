@@ -91,3 +91,26 @@
   color: #fff;
   border-color: #991b1b;
 }
+.hg-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483000;
+  max-height: 50vh;
+  overflow: auto;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+}
+.hg-panel ul {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hg-panel button {
+  all: unset;
+  cursor: pointer;
+  padding: 2px 0;
+}
