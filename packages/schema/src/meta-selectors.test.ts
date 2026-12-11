@@ -39,6 +39,18 @@ describe("metaSelectorsSchema", () => {
     expect(metaSelectorsSchema.safeParse({ ...clone(), version: 2 }).success).toBe(false);
   });
 
+  test("rejects malformed extractors", () => {
+    const a = clone() as { adLibrary: Record<string, unknown>; adsManager: Record<string, unknown> };
+    a.adLibrary.adId = { selector: "x" };
+    expect(metaSelectorsSchema.safeParse(a).success).toBe(false);
+    const b = clone() as { adLibrary: Record<string, unknown>; adsManager: Record<string, unknown> };
+    b.adsManager.adId = { selector: "x", pattern: "y", extra: 1 };
+    expect(metaSelectorsSchema.safeParse(b).success).toBe(false);
+    const c = clone() as { adLibrary: Record<string, unknown>; adsManager: Record<string, unknown> };
+    c.adLibrary.startedRunning = "nope";
+    expect(metaSelectorsSchema.safeParse(c).success).toBe(false);
+  });
+
   test("generated file is up to date", () => {
     const file = readFileSync(new URL("./generated/meta-selectors.ts", import.meta.url), "utf8");
     expect(file).toBe(generateSource("meta-selectors"));

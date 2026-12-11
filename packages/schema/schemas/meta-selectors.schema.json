@@ -5,35 +5,70 @@
   "type": "object",
   "additionalProperties": false,
   "required": ["version", "adLibrary", "adsManager"],
-  "$defs": {
-    "extractor": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["selector", "pattern"],
-      "properties": {
-        "selector": { "type": "string", "minLength": 1 },
-        "attribute": { "type": "string", "minLength": 1 },
-        "pattern": { "type": "string", "minLength": 1 }
-      }
-    }
-  },
   "properties": {
-    "version": { "const": 1 },
+    "version": {
+      "const": 1
+    },
     "adLibrary": {
       "type": "object",
       "additionalProperties": false,
       "required": ["card", "adId", "startedRunning", "partnership"],
       "properties": {
-        "card": { "type": "string", "minLength": 1 },
-        "adId": { "$ref": "#/$defs/extractor" },
-        "startedRunning": { "$ref": "#/$defs/extractor" },
+        "card": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adId": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["selector", "pattern"],
+          "properties": {
+            "selector": {
+              "type": "string",
+              "minLength": 1
+            },
+            "attribute": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pattern": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "startedRunning": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["selector", "pattern"],
+          "properties": {
+            "selector": {
+              "type": "string",
+              "minLength": 1
+            },
+            "attribute": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pattern": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
         "partnership": {
           "type": "object",
           "additionalProperties": false,
           "required": ["selector", "pattern"],
           "properties": {
-            "selector": { "type": "string", "minLength": 1 },
-            "pattern": { "type": "string", "minLength": 1 }
+            "selector": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pattern": {
+              "type": "string",
+              "minLength": 1
+            }
           }
         }
       }
@@ -43,10 +78,37 @@
       "additionalProperties": false,
       "required": ["root", "row", "adId", "duplicateTrigger"],
       "properties": {
-        "root": { "type": "string", "minLength": 1 },
-        "row": { "type": "string", "minLength": 1 },
-        "adId": { "$ref": "#/$defs/extractor" },
-        "duplicateTrigger": { "type": "string", "minLength": 1 }
+        "root": {
+          "type": "string",
+          "minLength": 1
+        },
+        "row": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adId": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["selector", "pattern"],
+          "properties": {
+            "selector": {
+              "type": "string",
+              "minLength": 1
+            },
+            "attribute": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pattern": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "duplicateTrigger": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     }
   }
