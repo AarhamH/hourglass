@@ -31,7 +31,7 @@ describe("status overlay", () => {
     });
     await act(async () => overlay.refresh());
     expect(getStatuses).toHaveBeenCalledTimes(1);
-    expect(getStatuses).toHaveBeenCalledWith(["1001", "1002", "1003"]);
+    expect(getStatuses).toHaveBeenCalledWith(["1001", "1002", "1003", "1004"]);
     expect(badgeCount()).toBe(2);
     expect(overlay.statusFor("1001")?.adUrl).toBe("/a");
     expect(overlay.statusFor("1002")).toBeUndefined();
