@@ -42,6 +42,7 @@ jobs:
         with:
           go-version-file: apps/worker-go/go.mod
           cache-dependency-path: apps/worker-go/go.sum
+      - run: go run github.com/sqlc-dev/sqlc/cmd/sqlc@v1.29.0 diff
       - run: test -z "$(gofmt -l .)"
       - run: go vet ./...
       - run: go test -race ./...
