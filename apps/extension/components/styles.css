@@ -1,0 +1,93 @@
+:host {
+  all: initial;
+  display: inline-block;
+  font-family: system-ui, sans-serif;
+  font-size: 12px;
+}
+.hg-badge,
+.hg-chip {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  line-height: 18px;
+}
+.hg-green {
+  background: #dcfce7;
+  color: #166534;
+}
+.hg-amber {
+  background: #fef3c7;
+  color: #92400e;
+}
+.hg-red {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.hg-grey {
+  background: #e5e7eb;
+  color: #374151;
+}
+.hg-chip {
+  background: #eef2ff;
+  color: #3730a3;
+}
+.hg-tag {
+  background: #3730a3;
+  color: #fff;
+  border-radius: 4px;
+  padding: 0 4px;
+  font-size: 10px;
+}
+.hg-cta {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #eef2ff;
+  color: #3730a3;
+  text-decoration: none;
+  font-weight: 600;
+}
+.hg-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2147483647;
+}
+.hg-dialog {
+  background: #fff;
+  color: #111;
+  padding: 20px;
+  border-radius: 12px;
+  max-width: 380px;
+  font-size: 14px;
+}
+.hg-dialog h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+.hg-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+.hg-actions button {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  cursor: pointer;
+  font-size: 13px;
+}
+.hg-actions button.hg-danger {
+  background: #991b1b;
+  color: #fff;
+  border-color: #991b1b;
+}
