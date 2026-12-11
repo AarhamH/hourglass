@@ -43,6 +43,9 @@ export async function persistExtraction(
       exclusivity: t.exclusivity,
       exclusivity_scope: t.exclusivity_scope,
       fee_basis: t.fee_basis,
+      // Entered on the Exposure page; the extractor reads fee_basis as text only.
+      base_fee_cents: null,
+      monthly_rate_percent: null,
       source_quote: t.source_quote,
       source_page: t.source_page,
       confirmed_by: null,
