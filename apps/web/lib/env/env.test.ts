@@ -40,6 +40,7 @@ describe("env", () => {
       apiKey: "k",
       model: "m",
     });
+    expect(extractorConfig({ EXTRACTOR: "queue" })).toEqual({ kind: "queue" });
     expect(() => extractorConfig({ EXTRACTOR: "openai" })).toThrow(/Unknown EXTRACTOR/);
   });
 

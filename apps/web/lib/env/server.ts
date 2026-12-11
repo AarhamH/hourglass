@@ -12,16 +12,18 @@ export function isDevAuthEnabled(source: EnvSource = process.env): boolean {
   return source.NODE_ENV !== "production" && source.HOURGLASS_DEV_AUTH === "1";
 }
 
-export type ExtractorConfig = { kind: "fixture" } | { kind: "anthropic"; apiKey: string; model: string };
+export type ExtractorConfig =
+  { kind: "fixture" } | { kind: "queue" } | { kind: "anthropic"; apiKey: string; model: string };
 
 export function extractorConfig(source: EnvSource = process.env): ExtractorConfig {
   const kind = source.EXTRACTOR;
   if (!kind || kind === "fixture") return { kind: "fixture" };
+  if (kind === "queue") return { kind: "queue" };
   if (kind === "anthropic") {
     const env = readEnv({ ANTHROPIC_API_KEY: nonEmpty, ANTHROPIC_MODEL: nonEmpty }, source);
     return { kind, apiKey: env.ANTHROPIC_API_KEY, model: env.ANTHROPIC_MODEL };
   }
-  throw new Error(`Unknown EXTRACTOR "${kind}" (expected "fixture" or "anthropic")`);
+  throw new Error(`Unknown EXTRACTOR "${kind}" (expected "fixture", "anthropic" or "queue")`);
 }
 
 export type BillingConfig =

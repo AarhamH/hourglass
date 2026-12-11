@@ -46,7 +46,7 @@ export type ReviewTerm = Pick<
 export type AssetOption = Pick<Row<"assets">, "id" | "name">;
 
 export type ContractReview = {
-  contract: Pick<Row<"contracts">, "id" | "file_name">;
+  contract: Pick<Row<"contracts">, "id" | "file_name" | "extraction_status">;
   creator: Pick<Row<"creators">, "name" | "handle"> | null;
   assets: AssetOption[];
   terms: ReviewTerm[];
@@ -64,7 +64,7 @@ export async function loadContractReview(
   const contract = unwrapMaybe(
     await supabase
       .from("contracts")
-      .select("id, file_name, creator_id")
+      .select("id, file_name, creator_id, extraction_status")
       .eq("id", contractId)
       .eq("org_id", orgId)
       .maybeSingle(),
@@ -93,7 +93,7 @@ export async function loadContractReview(
   }));
 
   return {
-    contract: { id: contract.id, file_name: contract.file_name },
+    contract: { id: contract.id, file_name: contract.file_name, extraction_status: contract.extraction_status },
     creator: unwrapMaybe(creator, label),
     assets: unwrap(assets, label),
     terms: reviewTerms,
