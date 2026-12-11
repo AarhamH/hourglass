@@ -12,6 +12,7 @@ export const routes = {
   adDetail: (id: string): string => `/ads/${id}`,
   renewal: (termId: string): string => `/renewals/${termId}`,
   contractReview: (contractId: string): string => `/contracts/${contractId}/review`,
+  creatorScan: (id: string): string => `/scans/${id}`,
   exposure: "/exposure",
   contractsWithError: (message: string): string => `/contracts?error=${encodeURIComponent(message)}`,
 } as const;

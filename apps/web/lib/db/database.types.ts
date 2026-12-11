@@ -244,6 +244,39 @@ export type Database = {
         }
         Relationships: []
       }
+      creator_scans: {
+        Row: {
+          id: string
+          created_at: string
+          org_id: string
+          created_by: string | null
+          page_url: string
+          ad_count: number
+          claimable_count: number
+          findings: Json
+        }
+        Insert: {
+          id?: string
+          created_at?: string
+          org_id: string
+          created_by?: string | null
+          page_url: string
+          ad_count: number
+          claimable_count: number
+          findings?: Json
+        }
+        Update: {
+          id?: string
+          created_at?: string
+          org_id?: string
+          created_by?: string | null
+          page_url?: string
+          ad_count?: number
+          claimable_count?: number
+          findings?: Json
+        }
+        Relationships: []
+      }
       audit_log: {
         Row: {
           id: string

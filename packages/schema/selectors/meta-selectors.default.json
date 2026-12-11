@@ -2,14 +2,33 @@
   "version": 1,
   "adLibrary": {
     "card": "div[role=\"article\"], div._7jvw",
-    "adId": { "selector": "body", "pattern": "Library ID:\\s*(\\d+)" },
-    "startedRunning": { "selector": "body", "pattern": "Started running on (.+?)(?:\\s·|$)" },
-    "partnership": { "selector": "body", "pattern": "Paid partnership|with\\s+@?\\w+" }
+    "adId": {
+      "selector": "body",
+      "pattern": "Library ID:\\s*(\\d+)"
+    },
+    "startedRunning": {
+      "selector": "body",
+      "pattern": "Started running on (.+?)(?:\\s\u00b7|$)"
+    },
+    "partnership": {
+      "selector": "body",
+      "pattern": "Paid partnership|with\\s+@?\\w+"
+    },
+    "partnerHandle": {
+      "selector": "body",
+      "pattern": "(?:Paid partnership with|with)\\s+@?([A-Za-z0-9._]+)"
+    }
   },
   "adsManager": {
     "root": "div[role=\"main\"]",
     "row": "div[role=\"row\"]",
-    "adId": { "selector": "a[href*=\"selected_ad_ids=\"]", "attribute": "href", "pattern": "selected_ad_ids=(\\d+)" },
-    "duplicateTrigger": "[aria-label=\"Duplicate\"]"
+    "adId": {
+      "selector": "a[href*=\"selected_ad_ids=\"]",
+      "attribute": "href",
+      "pattern": "selected_ad_ids=(\\d+)"
+    },
+    "duplicateTrigger": "[aria-label=\"Duplicate\"]",
+    "scheduleEndDate": "input[aria-label=\"End date\"], input[placeholder=\"End date\"]",
+    "dateFormat": "MM/DD/YYYY"
   }
 }
