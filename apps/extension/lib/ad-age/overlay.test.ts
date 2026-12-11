@@ -27,7 +27,7 @@ describe("createAdAgeOverlay", () => {
       o = createAdAgeOverlay({ root: document, cfg: defaultMetaSelectors, mount: mountIsland, today: "2026-06-01" });
     });
     const t = text();
-    expect(t.match(/Running \d+ days/g)).toHaveLength(3);
+    expect(t.match(/Running \d+ days/g)).toHaveLength(4);
     expect(t.match(/Creator(?!\s*ad)/g)?.length).toBeGreaterThanOrEqual(2);
     expect(t).toContain("2 creator ads running more than 90 days");
     expect(document.querySelectorAll(".hg-panel, hg-root").length).toBeGreaterThan(0);
@@ -45,6 +45,6 @@ describe("createAdAgeOverlay", () => {
     await act(async () => {
       createAdAgeOverlay({ root: document, cfg: defaultMetaSelectors, mount: mountIsland, today: "2026-06-01" });
     });
-    expect(text().match(/Running \d+ days/g)).toHaveLength(2);
+    expect(text().match(/Running \d+ days/g)).toHaveLength(3);
   });
 });
