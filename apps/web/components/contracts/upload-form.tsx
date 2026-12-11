@@ -9,6 +9,7 @@ import { stagger } from "@/components/common/motion";
 import { CONTRACT_FILE_FIELD, MAX_CONTRACT_BYTES } from "@/lib/contracts/validate-upload";
 import type { FormAction } from "@/lib/forms";
 import { cn } from "@/lib/utils";
+import { ScanText } from "lucide-react";
 
 const MAX_MB = MAX_CONTRACT_BYTES / 1024 / 1024;
 
@@ -115,6 +116,7 @@ function Fields() {
         </label>
       )}
       <Button type="submit" disabled={!file} className="h-11 w-full">
+        <ScanText aria-hidden />
         Upload and extract terms
       </Button>
     </>

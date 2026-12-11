@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { TERM_FIELDS } from "@/lib/contracts/term-form";
 import type { ContractReview } from "@/lib/data/contracts";
 import type { FormAction } from "@/lib/forms";
+import { CheckCheck, ClipboardCheck } from "lucide-react";
 
 export type ContractReviewScreenProps = {
   review: ContractReview;
@@ -25,12 +26,14 @@ export function ContractReviewScreen({ review, confirmTermAction, confirmAllActi
       <LegalNotice />
       <PageHeader
         title="Review terms"
+        icon={<ClipboardCheck />}
         description={subtitle(review)}
         actions={
           unconfirmedCount > 0 ? (
             <form action={confirmAllAction}>
               <input type="hidden" name={TERM_FIELDS.contractId} value={contract.id} />
               <Button type="submit" variant="outline">
+                <CheckCheck aria-hidden />
                 Confirm all unchanged ({unconfirmedCount})
               </Button>
             </form>

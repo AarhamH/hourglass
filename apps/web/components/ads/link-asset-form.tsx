@@ -2,6 +2,7 @@ import { FormField } from "@/components/common/form-field";
 import { NativeSelect } from "@/components/common/native-select";
 import { SubmitButton } from "@/components/common/submit-button";
 import type { FormAction } from "@/lib/forms";
+import { Link2 } from "lucide-react";
 
 const METHOD_OPTIONS = [
   { value: "ad_id", label: "Ad ID" },
@@ -34,6 +35,7 @@ export function LinkAssetForm({
         <NativeSelect id="method" name="method" options={METHOD_OPTIONS} defaultValue="manual" />
       </FormField>
       <SubmitButton pendingLabel="Linking" disabled={assets.length === 0}>
+        <Link2 aria-hidden />
         Link asset
       </SubmitButton>
     </form>

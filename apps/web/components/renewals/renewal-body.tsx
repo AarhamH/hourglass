@@ -5,6 +5,7 @@ import { buttonVariants } from "@/components/ui/button";
 import type { RenewalContext } from "@/lib/data/renewal";
 import { defaultNewStart } from "@/lib/renewals/draft";
 import { routes } from "@/lib/routes";
+import { Crown } from "lucide-react";
 
 export type RenewalBodyProps = {
   context: RenewalContext;
@@ -31,6 +32,7 @@ export function RenewalBody({ context, allowed, today }: RenewalBodyProps) {
         description="Upgrade your plan to draft renewal emails with one click."
         action={
           <Link href={routes.settings} className={buttonVariants()}>
+            <Crown aria-hidden />
             See plans
           </Link>
         }

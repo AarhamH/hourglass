@@ -7,6 +7,7 @@ import type { AutoLinkState } from "@/lib/ads/linking";
 import type { PasteAdsState } from "@/lib/ads/paste";
 import type { AdListItem } from "@/lib/data/ads";
 import type { FormStateAction } from "@/lib/forms";
+import { SECTION_ICONS } from "@/components/common/section-icons";
 
 export type AdsScreenProps = {
   ads: AdListItem[];
@@ -20,6 +21,7 @@ export function AdsScreen({ ads, pasteAction, autoLinkAction }: AdsScreenProps) 
     <div className="flex flex-col gap-8">
       <PageHeader
         title="Ads"
+        icon={<SECTION_ICONS.ads />}
         eyebrow={`${count} ${count === 1 ? "ad" : "ads"} tracked`}
         actions={<AutoLinkForm action={autoLinkAction} />}
       />

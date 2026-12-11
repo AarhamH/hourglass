@@ -3,12 +3,13 @@ import { LogOut } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { NavLink } from "@/components/brand/nav-link";
 import { routes } from "@/lib/routes";
+import { SECTION_ICONS } from "@/components/common/section-icons";
 
 const NAV = [
-  { href: routes.dashboard, label: "Dashboard" },
-  { href: routes.contracts, label: "Contracts" },
-  { href: routes.ads, label: "Ads" },
-  { href: routes.settings, label: "Settings" },
+  { href: routes.dashboard, label: "Dashboard", icon: SECTION_ICONS.dashboard },
+  { href: routes.contracts, label: "Contracts", icon: SECTION_ICONS.contracts },
+  { href: routes.ads, label: "Ads", icon: SECTION_ICONS.ads },
+  { href: routes.settings, label: "Settings", icon: SECTION_ICONS.settings },
 ] as const;
 
 /** Sticky top bar for signed-in pages: logo, primary nav, account and sign-out. */
@@ -22,8 +23,8 @@ export function AppHeader({ email }: { email: string }) {
           </Link>
           <nav className="flex gap-4 text-sm sm:gap-6">
             {NAV.map((item) => (
-              <NavLink key={item.href} href={item.href}>
-                {item.label}
+              <NavLink key={item.href} href={item.href} icon={<item.icon />}>
+                <span className="sr-only sm:not-sr-only">{item.label}</span>
               </NavLink>
             ))}
           </nav>

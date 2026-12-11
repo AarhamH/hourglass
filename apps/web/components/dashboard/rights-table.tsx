@@ -28,6 +28,7 @@ import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import { responsiveClass, rightsColumns } from "./rights-table-columns";
 import { StatusFilterBar } from "./status-filter-bar";
+import { Search, Upload } from "lucide-react";
 
 const FILTER_SHORTCUT = "/";
 
@@ -79,6 +80,7 @@ export function RightsTable({ rows, counts }: { rows: DashboardRow[]; counts: St
         action={
           <Button asChild className="group mt-2 h-10 px-5">
             <Link href={routes.newContract}>
+              <Upload aria-hidden />
               Upload your first contract
               <NudgeArrow />
             </Link>
@@ -95,6 +97,10 @@ export function RightsTable({ rows, counts }: { rows: DashboardRow[]; counts: St
       <div className="flex rise flex-wrap items-center justify-between gap-3" style={stagger(2)}>
         <StatusFilterBar counts={filterCounts} value={status} onChange={setStatus} />
         <div className="relative w-full sm:max-w-xs">
+          <Search
+            aria-hidden
+            className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+          />
           <Input
             ref={filterRef}
             placeholder="Filter by asset or creator"
@@ -108,7 +114,7 @@ export function RightsTable({ rows, counts }: { rows: DashboardRow[]; counts: St
                 e.currentTarget.blur();
               }
             }}
-            className="bg-card pr-9"
+            className="bg-card pr-9 pl-9"
           />
           <kbd className="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 rounded border bg-muted px-1.5 font-mono text-[0.65rem] text-muted-foreground">
             {FILTER_SHORTCUT}

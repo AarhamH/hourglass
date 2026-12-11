@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { EmptyState } from "@/components/common/empty-state";
-import { NudgeArrow } from "@/components/common/nudge-arrow";
 import { PageHeader } from "@/components/common/page-header";
 import { ContractsTable } from "@/components/contracts/contracts-table";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import type { ContractListItem } from "@/lib/contracts/contract-list";
 import { routes } from "@/lib/routes";
+import { Upload } from "lucide-react";
+import { SECTION_ICONS } from "@/components/common/section-icons";
 
 export type ContractsScreenProps = {
   contracts: ContractListItem[];
@@ -20,12 +21,13 @@ export function ContractsScreen({ contracts, error }: ContractsScreenProps) {
     <div className="flex flex-col gap-8">
       <PageHeader
         title="Contracts"
+        icon={<SECTION_ICONS.contracts />}
         eyebrow={`${count} ${count === 1 ? "contract" : "contracts"} on file`}
         actions={
           <Button asChild className="group h-10 px-5">
             <Link href={routes.newContract}>
+              <Upload aria-hidden className="transition-transform duration-150 group-hover:-translate-y-0.5" />
               Upload contract
-              <NudgeArrow className="group-hover:translate-x-0.5">+</NudgeArrow>
             </Link>
           </Button>
         }

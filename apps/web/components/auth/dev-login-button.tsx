@@ -5,6 +5,7 @@ import { FormAlert } from "@/components/common/form-alert";
 import { SubmitButton } from "@/components/common/submit-button";
 import type { DevLoginState } from "@/lib/auth/action-state";
 import type { FormStateAction } from "@/lib/forms";
+import { KeyRound } from "lucide-react";
 
 /** One-click sign-in as the local test user. Only rendered when dev auth is enabled. */
 export function DevLoginButton({ next, action }: { next: string; action: FormStateAction<DevLoginState> }) {
@@ -22,6 +23,7 @@ export function DevLoginButton({ next, action }: { next: string; action: FormSta
       <p className="text-sm text-muted-foreground">Sign in as the local test user. No email needed.</p>
       {state.error ? <FormAlert>{state.error}</FormAlert> : null}
       <SubmitButton pendingLabel="Signing in…" className="h-11 w-full">
+        <KeyRound aria-hidden />
         Continue as dev user
       </SubmitButton>
     </form>

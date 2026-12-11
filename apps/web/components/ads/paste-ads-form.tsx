@@ -7,6 +7,7 @@ import { SubmitButton } from "@/components/common/submit-button";
 import { Textarea } from "@/components/ui/textarea";
 import { INITIAL_PASTE_STATE, type PasteAdsState } from "@/lib/ads/paste";
 import type { FormStateAction } from "@/lib/forms";
+import { ListPlus } from "lucide-react";
 
 /** Paste one ad per line; line errors come back next to the box while good lines are saved. */
 export function PasteAdsForm({ action }: { action: FormStateAction<PasteAdsState> }) {
@@ -44,7 +45,10 @@ export function PasteAdsForm({ action }: { action: FormStateAction<PasteAdsState
         </p>
       ) : null}
       <div>
-        <SubmitButton pendingLabel="Saving">Save ads</SubmitButton>
+        <SubmitButton pendingLabel="Saving">
+          <ListPlus aria-hidden />
+          Save ads
+        </SubmitButton>
       </div>
     </form>
   );

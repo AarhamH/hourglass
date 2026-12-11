@@ -6,6 +6,7 @@ import { FormField } from "@/components/common/form-field";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { composeRenewalDraft, mailtoHref, type RenewalDraft, type RenewalDraftInput } from "@/lib/renewals/draft";
+import { Check, Copy, Mail } from "lucide-react";
 
 type Fixed = Omit<RenewalDraftInput, "months" | "baseCents" | "usagePercent">;
 
@@ -97,14 +98,19 @@ export function RenewalDraftForm({ fixed, creatorEmail, feeBasis }: RenewalDraft
           <pre className="surface p-4 font-sans text-sm whitespace-pre-wrap">{result.draft.body}</pre>
           <div className="flex flex-wrap gap-3">
             <Button type="button" onClick={() => void copy(`${result.draft.subject}\n\n${result.draft.body}`)}>
+              {copied ? <Check aria-hidden /> : <Copy aria-hidden />}
               {copied ? "Copied" : "Copy email"}
             </Button>
             {creatorEmail ? (
               <Button asChild variant="outline">
-                <a href={mailtoHref(creatorEmail, result.draft.subject, result.draft.body)}>Open in mail app</a>
+                <a href={mailtoHref(creatorEmail, result.draft.subject, result.draft.body)}>
+                  <Mail aria-hidden />
+                  Open in mail app
+                </a>
               </Button>
             ) : (
               <Button variant="outline" disabled title="No email on file for this creator">
+                <Mail aria-hidden />
                 Open in mail app
               </Button>
             )}
