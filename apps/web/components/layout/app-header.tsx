@@ -9,6 +9,7 @@ const NAV = [
   { href: routes.dashboard, label: "Dashboard", icon: SECTION_ICONS.dashboard },
   { href: routes.contracts, label: "Contracts", icon: SECTION_ICONS.contracts },
   { href: routes.ads, label: "Ads", icon: SECTION_ICONS.ads },
+  { href: routes.exposure, label: "Exposure", icon: SECTION_ICONS.exposure },
   { href: routes.settings, label: "Settings", icon: SECTION_ICONS.settings },
 ] as const;
 

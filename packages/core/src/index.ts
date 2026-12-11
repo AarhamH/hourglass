@@ -8,3 +8,4 @@ export * from "./ad-status.ts";
 export * from "./renewal.ts";
 export * from "./plans.ts";
 export * from "./creator-scan.ts";
+export * from "./exposure.ts";

@@ -25,6 +25,7 @@ function defineFeatures<K extends string>(features: Record<K, FeatureDef>): Reco
 export const FEATURES = defineFeatures({
   slack: { label: "Slack alerts", minPlan: "growth" },
   renewals: { label: "Renewal workflow", minPlan: "growth" },
+  exposure: { label: "Exposure breakdown", minPlan: "growth" },
 });
 
 export type Feature = keyof typeof FEATURES;
