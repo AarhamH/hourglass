@@ -19,18 +19,24 @@ export type Database = {
           created_at: string
           name: string
           slack_webhook_url: string | null
+          default_base_fee_cents: number
+          default_monthly_rate_percent: number
         }
         Insert: {
           id?: string
           created_at?: string
           name: string
           slack_webhook_url?: string | null
+          default_base_fee_cents?: number
+          default_monthly_rate_percent?: number
         }
         Update: {
           id?: string
           created_at?: string
           name?: string
           slack_webhook_url?: string | null
+          default_base_fee_cents?: number
+          default_monthly_rate_percent?: number
         }
         Relationships: []
       }
@@ -162,6 +168,8 @@ export type Database = {
           exclusivity: boolean
           exclusivity_scope: string | null
           fee_basis: string | null
+          base_fee_cents: number | null
+          monthly_rate_percent: number | null
           source_quote: string
           source_page: number
           confirmed_by: string | null
@@ -180,6 +188,8 @@ export type Database = {
           exclusivity?: boolean
           exclusivity_scope?: string | null
           fee_basis?: string | null
+          base_fee_cents?: number | null
+          monthly_rate_percent?: number | null
           source_quote: string
           source_page: number
           confirmed_by?: string | null
@@ -198,6 +208,8 @@ export type Database = {
           exclusivity?: boolean
           exclusivity_scope?: string | null
           fee_basis?: string | null
+          base_fee_cents?: number | null
+          monthly_rate_percent?: number | null
           source_quote?: string
           source_page?: number
           confirmed_by?: string | null
