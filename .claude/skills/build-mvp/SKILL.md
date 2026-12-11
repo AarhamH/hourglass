@@ -1,7 +1,7 @@
 ---
 name: build-mvp
-description: Build the Hourglass MVP one phase at a time with a team of subagents (hg-planner, hg-developer, hg-tester). Runs a planning, development and testing stage, opens one PR per task and squash-merges each PR once it passes testing. Usage /build-mvp <phase 1-4> [--plan-only] [--resume] [--yes]
-argument-hint: <phase 1-4> [--plan-only] [--resume] [--yes]
+description: Build the Hourglass MVP one phase at a time with a team of subagents (hg-planner, hg-developer, hg-tester). Runs a planning, development and testing stage, opens one PR per task and squash-merges each PR once it passes testing. Usage /build-mvp <phase 1-8> [--plan-only] [--resume] [--yes]
+argument-hint: <phase 1-8> [--plan-only] [--resume] [--yes]
 disable-model-invocation: true
 ---
 
@@ -10,7 +10,7 @@ disable-model-invocation: true
 You are the **orchestrator**. You coordinate the agents. You don't write application code, and you don't read source files. You work from agent summaries, PR numbers and the status file.
 
 Arguments: `$ARGUMENTS`
-- `<phase>` (required): 1–4, defined in `.claude/skills/build-mvp/phases.md`
+- `<phase>` (required): 1–8, defined in `.claude/skills/build-mvp/phases.md`
 - `--plan-only`: stop after the planning stage
 - `--resume`: continue from `docs/mvp/phase-N/status.md` and skip finished tasks
 - `--yes`: skip the plan-approval checkpoint
