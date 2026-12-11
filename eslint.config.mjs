@@ -14,6 +14,7 @@ import nextVitals from "eslint-config-next/core-web-vitals";
 const WEB = "apps/web";
 const TS_SOURCES = [
   `${WEB}/**/*.{ts,tsx}`,
+  "apps/extension/**/*.{ts,tsx}",
   "packages/*/src/**/*.ts",
   "packages/*/scripts/**/*.ts",
   "supabase/functions/send-expiry-alerts/**/*.{ts,tsx}",
@@ -40,6 +41,8 @@ export default tseslint.config(
       "**/generated/**",
       "**/next-env.d.ts",
       "**/dist/**",
+      "**/.wxt/**",
+      "**/.output/**",
       `${WEB}/components/ui/**`,
       `${WEB}/lib/db/database.types.ts`,
     ],
@@ -90,7 +93,7 @@ export default tseslint.config(
 
   // ---- Explicit return types for exported library code ----
   {
-    files: [`${WEB}/lib/**/*.ts`, "packages/*/src/**/*.ts"],
+    files: [`${WEB}/lib/**/*.ts`, "apps/extension/lib/**/*.ts", "packages/*/src/**/*.ts"],
     ignores: ["**/*.test.ts"],
     rules: {
       "@typescript-eslint/explicit-module-boundary-types": "error",
