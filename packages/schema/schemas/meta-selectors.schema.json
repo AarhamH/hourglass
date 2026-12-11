@@ -70,6 +70,25 @@
               "minLength": 1
             }
           }
+        },
+        "partnerHandle": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["selector", "pattern"],
+          "properties": {
+            "selector": {
+              "type": "string",
+              "minLength": 1
+            },
+            "attribute": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pattern": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
         }
       }
     },
@@ -108,6 +127,13 @@
         "duplicateTrigger": {
           "type": "string",
           "minLength": 1
+        },
+        "scheduleEndDate": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dateFormat": {
+          "enum": ["MM/DD/YYYY", "DD/MM/YYYY", "YYYY-MM-DD"]
         }
       }
     }
