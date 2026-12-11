@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "adLibrary": {
+    "card": "div[role=\"article\"], div._7jvw",
+    "adId": { "selector": "body", "pattern": "Library ID:\\s*(\\d+)" },
+    "startedRunning": { "selector": "body", "pattern": "Started running on (.+?)(?:\\s·|$)" },
+    "partnership": { "selector": "body", "pattern": "Paid partnership|with\\s+@?\\w+" }
+  },
+  "adsManager": {
+    "root": "div[role=\"main\"]",
+    "row": "div[role=\"row\"]",
+    "adId": { "selector": "a[href*=\"selected_ad_ids=\"]", "attribute": "href", "pattern": "selected_ad_ids=(\\d+)" },
+    "duplicateTrigger": "[aria-label=\"Duplicate\"]"
+  }
+}

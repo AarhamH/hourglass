@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hourglass.app/schemas/meta-selectors.schema.json",
+  "title": "MetaSelectors",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "adLibrary", "adsManager"],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "adLibrary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["card", "adId", "startedRunning", "partnership"],
+      "properties": {
+        "card": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adId": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["selector", "pattern"],
+          "properties": {
+            "selector": {
+              "type": "string",
+              "minLength": 1
+            },
+            "attribute": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pattern": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "startedRunning": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["selector", "pattern"],
+          "properties": {
+            "selector": {
+              "type": "string",
+              "minLength": 1
+            },
+            "attribute": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pattern": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "partnership": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["selector", "pattern"],
+          "properties": {
+            "selector": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pattern": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "adsManager": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["root", "row", "adId", "duplicateTrigger"],
+      "properties": {
+        "root": {
+          "type": "string",
+          "minLength": 1
+        },
+        "row": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adId": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["selector", "pattern"],
+          "properties": {
+            "selector": {
+              "type": "string",
+              "minLength": 1
+            },
+            "attribute": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pattern": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "duplicateTrigger": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
