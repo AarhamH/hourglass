@@ -6,18 +6,18 @@ Useful ranges:
 | Topic | Lines |
 |---|---|
 | Core loop + MVP features | 86–102 |
-| Later (v2) features | 104–108 |
-| Meta access phases | 115–118 |
-| Pricing tiers (for Stripe) | 122–129 |
-| Risks (security, extraction accuracy, biometrics) | 361–376 |
-| Stack overview + repo layout | 387–411 |
-| Type sync between languages | 413–423 |
-| Web app / extension stack table | 425–436 |
-| Go worker stack table | 438–451 |
-| Video matching (pHash in Postgres) | 453–456 |
-| Main tables | 458–461 |
-| Extension performance | 463–468 |
-| Monitoring, testing, CI | 506–514 |
+| Post-MVP roadmap (phases 5–8) | 104–126 |
+| Meta access phases | 133–136 |
+| Pricing tiers (for Stripe) | 140–147 |
+| Risks (security, extraction accuracy, biometrics) | 379–394 |
+| Stack overview + repo layout | 405–429 |
+| Type sync between languages | 431–441 |
+| Web app / extension stack table | 443–454 |
+| Go worker stack table | 456–469 |
+| Video matching (pHash in Postgres) | 471–474 |
+| Main tables | 476–479 |
+| Extension performance | 481–486 |
+| Monitoring, testing, CI | 524–532 |
 
 ## Global rules (all phases)
 - No face recognition or biometrics.
@@ -30,7 +30,7 @@ Useful ranges:
 
 ## Phase 1: Rights ledger
 **Goal:** a brand can upload a creator contract PDF, get the rights terms extracted, confirm them, see each asset's expiry status on a dashboard, and receive email alerts before expiry.
-**Read:** 86–102, 361–376, 387–436, 458–461, 506–514.
+**Read:** 86–102, 379–394, 405–454, 476–479, 524–532.
 
 In scope:
 1. **Scaffold + CI** (always task 1): pnpm workspace, Turborepo, `apps/web` Next.js App Router + Tailwind + shadcn/ui, `packages/core`, `packages/schema`, Vitest, ESLint, TS strict, and a GitHub Actions workflow running `pnpm turbo run lint typecheck test build`. Include `.env.example` and update `.gitignore` for Node.
@@ -51,7 +51,7 @@ Note: extraction is TypeScript in this phase so we don't run two languages early
 
 ## Phase 2: Ads, linking, renewals, billing
 **Goal:** connect rights to the ads that are actually running, and turn expiries into renewals and revenue.
-**Read:** 86–102, 115–118, 122–129, 425–436, 458–461.
+**Read:** 86–102, 133–136, 140–147, 443–454, 476–479.
 
 In scope: `ads` and `ad_asset_links` tables (match_method, confidence) with RLS; manual linking by partnership handle, then ad/creative ID (paste-in); the "expired and still running" state; Slack incoming-webhook alerts; a weekly digest email; a renewal email draft priced at base × usage% × months; Stripe Checkout + Customer Portal + webhooks for Starter/Growth/Agency, with plan limits enforced (asset counts).
 Out of scope: the Meta API, the extension, pHash.
@@ -60,7 +60,7 @@ Out of scope: the Meta API, the extension, pHash.
 
 ## Phase 3: Chrome extension
 **Goal:** status badges inside Meta Ad Library and Ads Manager, and a warning when someone duplicates an expired or expiring ad. Also the free "Ad Age" mode.
-**Read:** 100, 203–210, 425–436, 463–468.
+**Read:** 100, 221–228, 443–454, 481–486.
 
 In scope: `apps/extension` WXT MV3 + React + Shadow DOM; one batched status endpoint in `apps/web` (index on `(org_id, platform_ad_id)`); `chrome.storage.session` cache (~5 min); a debounced MutationObserver (~300 ms); a remote JSON selector config (config only, never remote code); Ad Age mode (shows each ad's run time, flags creator/partnership ads, adds a CTA); a CI job that builds the extension zip. Test against saved HTML fixtures, never live Meta.
 
@@ -68,6 +68,43 @@ In scope: `apps/extension` WXT MV3 + React + Shadow DOM; one batched status endp
 
 ## Phase 4: Go worker
 **Goal:** move CPU-heavy and batch work onto the home-server Go worker.
-**Read:** 391–423, 438–456, 470–500.
+**Read:** 409–441, 456–474, 488–518.
 
 In scope: `apps/worker-go` (pgx, sqlc, a pgmq poll loop with visibility timeout, graceful shutdown, slog, envconfig); `internal/hashing` (ffmpeg at 1 fps → goimagehash pHash → `asset_hashes.hash bigint`, matching with `bit_count((a # b)::bit(64)) <= 10`); `internal/extract` (anthropic-sdk-go, the same JSON Schema, replacing the TS extractor via a queued job); `internal/snapshot` (chromedp audit PDFs); go-jsonschema structs from `packages/schema`; a systemd unit and a CI `go test` + build job. Tests use fixture videos and PDFs, and a mock for Claude.
+
+---
+
+## Phase 5: Meta ad sync and spend at risk
+**Goal:** ads arrive on their own. A nightly sync pulls every live ad from connected Meta ad accounts, links them to assets, and shows how much spend is running on expired rights.
+**Read:** 104–126, 133–136, 379–394, 443–454, 476–479.
+
+In scope: a `MetaAdsClient` interface with a Graph API implementation (`ads_read`, Standard Access, pilot customers as app testers) and a fixture implementation for tests; OAuth connect/disconnect for an ad account with the token encrypted at rest; `ad_accounts` and `ad_spend` tables (daily spend per ad) with RLS; a scheduled sync job (Edge Function on pg_cron, idempotent upserts into `ads`, paging and rate-limit backoff); auto-linking new ads by partnership handle, then ad/creative ID (pHash once phase 4 lands); a "spend at risk" figure (last 30 days of spend on ads whose linked rights are expired) on the dashboard and in the weekly digest; a sync status and last-error view in settings. Tests never call live Meta.
+Out of scope: pausing ads, other platforms.
+
+---
+
+## Phase 6: Auto-pause and contract intake
+**Goal:** Hourglass can stop an expired ad, and contracts arrive without manual uploads.
+**Read:** 86–102, 104–126, 379–394, 443–454.
+
+In scope: opt-in pause rules per org ("pause when expired", "pause unless renewed within N days") as a `paused_by_rule` flow behind a `MetaAdsWriter` interface (`ads_management`), with a dry-run mode, an approval step in the UI, an audit_log row per action and an undo; e-signature intake via webhooks (DocuSign, PandaDoc, Dropbox Sign) behind an `ESignProvider` interface, verifying signatures and feeding the existing extraction flow; a per-org inbound email address (Resend inbound or similar) that accepts PDF attachments; a watched Google Drive folder (poll with a cursor). Every external call is mocked in tests.
+Out of scope: agency workspaces, creator portal.
+
+---
+
+## Phase 7: Agency workspaces and integrations
+**Goal:** one agency login manages many brands, and Hourglass fits into the tools teams already use.
+**Read:** 104–126, 140–147, 443–454, 476–479.
+
+In scope: brands (workspaces) under an org with per-brand RLS, a brand switcher and per-client roles; a read-only client view; a white-labeled monthly "rights health" report (PDF and email) per brand; per-brand Agency billing in Stripe; Microsoft Teams alerts (incoming webhook) next to Slack; an ICS calendar feed of expiries per brand (signed URL); a public REST API with API keys and outbound webhooks (`term.expiring`, `ad.expired_running`, `ad.paused`). Plan limits come from the `FEATURES` registry in `packages/core`.
+Out of scope: Zapier/Make apps (build on the public API later).
+
+---
+
+## Phase 8: Creator renewals and more platforms
+**Goal:** renewals close inside Hourglass, and coverage extends beyond Meta.
+**Read:** 104–126, 140–147, 379–394, 443–454.
+
+In scope: a creator renewal portal (tokenized link, no creator account) where the creator reviews the proposed terms, e-signs and is paid through Stripe Connect, writing a new confirmed rights term and an audit trail; a per-renewal platform fee; a proof-of-rights PDF per ad (contract clause, term dates, ad snapshots, pause history; uses the phase 4 snapshot worker if present); a `TikTokAdsClient` (TikTok Business API, Spark Ads) with fixtures, feeding the same ads and spend tables; CSV import of creators and terms from creator platforms (Billo, Insense, #paid, Grin, Aspire, CreatorIQ export formats). Tests never call live TikTok or Stripe.
+Later (not yet phased): YouTube/Google Ads, Pinterest, Snap; Zapier/Make; Asana/Linear/Jira renewal tasks; more rights types (music, stock, model releases, AI voice/likeness).
+

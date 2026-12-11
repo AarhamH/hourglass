@@ -101,11 +101,29 @@ Contracts in → AI extracts terms → human confirms → assets linked to ads
 4. **Alerts.** A weekly digest plus Slack and email alerts 30, 14 and 3 days before expiry, and "expired and still running."
 5. **Renewal email.** A pre-filled renewal offer to the creator, priced as base × usage % × months.
 
-### Later (v2)
-- Native Marketing API sync (`ads_read`) to discover ads automatically, and auto-pause with `ads_management`
-- TikTok Spark Ads support (TikTok US has no public ad library, so this needs TikTok's API)
-- An exportable "rights certificate" for audits and brand-safety reviews
-- A creator portal where creators confirm terms, giving both sides one shared record
+### Post-MVP roadmap (what makes people pay)
+The MVP proves the ledger. What earns $149–349/mo is the product **running on its own** (no manual ad entry), **showing its value in dollars**, and **fitting how teams already work**. Ranked by effect on willingness to pay. Build phases 5–8 in `.claude/skills/build-mvp/phases.md` follow this order.
+
+**Tier 1: required before charging Growth/Agency prices**
+1. **Meta ad sync (`ads_read`).** Nightly sync of every live ad, its creative and partnership handle, then auto-linking by handle, ad/creative ID and pHash. Removes manual ad entry, the biggest weakness today. Starts on Standard Access with pilots as app testers (see Meta access below).
+2. **Auto-pause (`ads_management`).** Opt-in rules: "pause when rights expire" or "pause unless renewed within N days", with a dry-run and an approval step first. Turns "we warn you" into "you can't get caught".
+3. **Spend at risk.** Pull spend per ad and show "$12,400 of spend in the last 30 days is on ads with expired rights". The ROI line for sales, the dashboard and renewals.
+4. **Contracts in without uploads.** E-signature webhooks (DocuSign, PandaDoc, Dropbox Sign), a per-org forwarding address (`contracts@<org>.hourglass.app`) and a watched Google Drive or Dropbox folder. An empty ledger churns.
+
+**Tier 2: differentiation**
+5. **Creator renewal portal.** Instead of an email draft, send a link: the creator reviews new terms, e-signs and is paid through Stripe Connect. Closes the loop, leaves an audit trail, and adds a second revenue line (a small per-renewal fee). Creators who use it become a channel to brands.
+6. **More ad platforms.** TikTok Spark Ads via the TikTok Business API first (TikTok US has no public ad library), then YouTube/Google Ads, Pinterest and Snap. Being cross-platform is the moat against creator platforms adding alerts.
+7. **Creator-platform imports.** Pull creators and terms from Billo, Insense, #paid, Grin, Aspire and CreatorIQ (CSV first, APIs where they exist), so Hourglass sits on top of them rather than competing.
+8. **Proof-of-rights PDF.** One click per ad: the contract clause, term dates, ad screenshots and pause history (uses the phase 4 snapshot work). What legal and finance teams ask for in a dispute or brand-safety review.
+
+**Tier 3: agencies and stickiness**
+9. **Agency workspaces.** Many brands under one login, per-client roles, a read-only client view, and a white-labeled monthly "rights health" report. Price per brand. Agencies are the best customers, so design for them early.
+10. **Meet teams where they work.** Microsoft Teams (alongside Slack), an ICS calendar feed of expiries, a public API with webhooks, then Zapier/Make and renewal tasks in Asana, Linear or Jira.
+11. **More rights types.** Music licences, stock footage, model releases and AI voice/likeness clauses on the same ledger and alerts. Match on handles, IDs and pHash only; still no face recognition.
+
+**Go-to-market additions:** make the Ad Age extension a lead magnet ("scan any brand's Ad Library: creator ads running past 90 days"); keep the 10-asset free tier but add a 14-day Growth trial so people see auto-pause and spend at risk; publish a security page with a read-only-first mode and audit log before asking for ad-account access (SOC 2 can wait).
+
+**Sequencing:** Meta read sync → spend at risk → auto-pause, then contract intake, then agency workspaces, then TikTok and the creator portal. Keep the extension (phase 3) as the acquisition tool. Treat the Go worker (phase 4) as infrastructure to build once the Meta sync creates real load; it can come after phase 5. **Gate:** don't start Tier 2 until 3+ customers are paying, and re-rank after the discovery calls in section 7.
 
 ### Technical setup
 See **[Section 10: Tech stack and infrastructure](#10-tech-stack-and-infrastructure)** for the full stack. It's a hybrid: TypeScript for the web app and extension, and a Go worker on the home Ubuntu server.
@@ -125,8 +143,8 @@ One-off costs outside the stack: Chrome Web Store $5, and an LLC for Meta Busine
 |---|---|---|
 | **Free audit** | $0 | One-time scan of current ads: an exposure report with a dollar estimate |
 | **Starter** | $49/mo | 1 brand, up to 50 tracked assets, email alerts, extension |
-| **Growth** | $149/mo | 1 brand, 250 assets, Slack alerts, renewal workflow, ad sync once the API is live |
-| **Agency** | $349/mo | Up to 10 brands, client reports |
+| **Growth** | $149/mo | 1 brand, 250 assets, Slack alerts, renewal workflow; ad sync, spend at risk and auto-pause once the API is live |
+| **Agency** | $349/mo | Up to 10 brands, read-only client view, white-labeled reports (consider per-brand pricing) |
 
 For reference, Foreplay charges $49–389/mo and Motion $999/mo or more.
 **Path to your goal:** about 8 Growth customers plus 2 Agency customers is roughly **$1.9K MRR**.
