@@ -20,6 +20,10 @@ export function isGetStatusesMessage(msg: unknown): msg is GetStatusesMessage {
   );
 }
 
+export function isGetSelectorsMessage(msg: unknown): msg is GetSelectorsMessage {
+  return typeof msg === "object" && msg !== null && "type" in msg && msg.type === "hg:get-selectors";
+}
+
 export function sendGetStatuses(adIds: string[]): Promise<GetStatusesResponse> {
   const message: GetStatusesMessage = { type: "hg:get-statuses", adIds };
   return browser.runtime.sendMessage(message);
