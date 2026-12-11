@@ -1,4 +1,5 @@
 import { PageHeader } from "@/components/common/page-header";
+import { ExtractionPending } from "@/components/contracts/extraction-pending";
 import { ReviewProgress } from "@/components/contracts/review-progress";
 import { TermReviewForm } from "@/components/contracts/term-review-form";
 import { LegalNotice } from "@/components/legal-notice";
@@ -21,6 +22,15 @@ function subtitle({ contract, creator }: ContractReview): string {
 
 export function ContractReviewScreen({ review, confirmTermAction, confirmAllAction }: ContractReviewScreenProps) {
   const { contract, assets, terms, unconfirmedCount } = review;
+  if (contract.extraction_status === "pending") {
+    return (
+      <div className="flex flex-col gap-6">
+        <LegalNotice />
+        <PageHeader title="Review terms" icon={<ClipboardCheck />} description={subtitle(review)} />
+        <ExtractionPending />
+      </div>
+    );
+  }
   return (
     <div className="flex flex-col gap-6">
       <LegalNotice />

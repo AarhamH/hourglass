@@ -40,7 +40,9 @@ describe("loadContractReview", () => {
 
   it("joins creator, assets and confirmer emails, scoped to the org", async () => {
     const db = fakeSupabase({
-      contracts: [{ data: { id: C1, file_name: "a.pdf", creator_id: "cr1" }, error: null }],
+      contracts: [
+        { data: { id: C1, file_name: "a.pdf", creator_id: "cr1", extraction_status: "confirmed" }, error: null },
+      ],
       creators: [{ data: { name: "Maya", handle: "@maya" }, error: null }],
       assets: [{ data: [{ id: "a1", name: "Video" }], error: null }],
       rights_terms: [{ data: [term("t1", "u1"), term("t2", null)], error: null }],
@@ -48,7 +50,7 @@ describe("loadContractReview", () => {
     });
     const review = await loadContractReview(session(db), C1);
     expect(review).toMatchObject({
-      contract: { id: C1, file_name: "a.pdf" },
+      contract: { id: C1, file_name: "a.pdf", extraction_status: "confirmed" },
       creator: { name: "Maya", handle: "@maya" },
       assets: [{ id: "a1", name: "Video" }],
       unconfirmedCount: 1,
