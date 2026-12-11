@@ -16,6 +16,7 @@ import (
 
 	"hourglass/worker/internal/config"
 	"hourglass/worker/internal/extract"
+	"hourglass/worker/internal/hashing"
 	"hourglass/worker/internal/health"
 	"hourglass/worker/internal/queue"
 	"hourglass/worker/internal/storage"
@@ -68,6 +69,13 @@ func run(ctx context.Context, lookup func(string) (string, bool), stderr io.Writ
 		Extractor: extractor,
 		Store:     extract.NewPGStore(pool),
 		Log:       log,
+	})
+
+	runner.Register(hashing.Queue, &hashing.HashHandler{
+		Files:      storage.New(cfg.SupabaseURL, cfg.SupabaseServiceRoleKey, nil),
+		Store:      hashing.NewPGStore(pool),
+		FFmpegPath: cfg.FFmpegPath,
+		Log:        log,
 	})
 
 	healthErr := make(chan error, 1)
