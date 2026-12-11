@@ -1,0 +1,23 @@
+[Unit]
+Description=Hourglass worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=hourglass
+Group=hourglass
+EnvironmentFile=/etc/hourglass/worker.env
+ExecStart=/opt/hourglass/bin/worker
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=45
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/hourglass
+MemoryMax=4G
+
+[Install]
+WantedBy=multi-user.target
