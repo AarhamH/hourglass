@@ -37,6 +37,7 @@ describe("migrations", () => {
     });
   }
 
+  // This unique constraint is the index behind the extension's batched ad-status lookup.
   it("ads is unique per org and ad_id", () => {
     expect(tables.find((t) => t.name === "ads")?.body).toMatch(/unique\s*\(org_id,\s*ad_id\)/i);
   });
