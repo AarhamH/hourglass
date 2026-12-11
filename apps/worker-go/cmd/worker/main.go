@@ -19,6 +19,7 @@ import (
 	"hourglass/worker/internal/hashing"
 	"hourglass/worker/internal/health"
 	"hourglass/worker/internal/queue"
+	"hourglass/worker/internal/snapshot"
 	"hourglass/worker/internal/storage"
 )
 
@@ -76,6 +77,13 @@ func run(ctx context.Context, lookup func(string) (string, bool), stderr io.Writ
 		Store:      hashing.NewPGStore(pool),
 		FFmpegPath: cfg.FFmpegPath,
 		Log:        log,
+	})
+
+	runner.Register(snapshot.Queue, &snapshot.SnapshotHandler{
+		Files:    storage.New(cfg.SupabaseURL, cfg.SupabaseServiceRoleKey, nil),
+		Store:    snapshot.NewPGStore(pool),
+		Renderer: &snapshot.ChromeRenderer{ChromePath: cfg.ChromePath, NoSandbox: cfg.ChromeNoSandbox},
+		Log:      log,
 	})
 
 	healthErr := make(chan error, 1)

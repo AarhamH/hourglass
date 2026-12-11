@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rights audit snapshot - {{.OrgName}}</title>
+<style>
+body { font-family: Helvetica, Arial, sans-serif; font-size: 10pt; color: #111; margin: 0; }
+h1 { font-size: 18pt; margin: 0 0 4px; }
+.meta { color: #555; margin-bottom: 16px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #ccc; padding: 4px 6px; text-align: left; vertical-align: top; }
+th { background: #f3f3f3; }
+blockquote { margin: 0; font-style: italic; }
+.expired { color: #b00020; }
+</style>
+</head>
+<body>
+<h1>{{.OrgName}}</h1>
+<div class="meta">Rights audit snapshot. Generated {{.GeneratedAt}}.</div>
+{{if .Terms}}
+<table>
+<thead>
+<tr><th>Creator</th><th>Asset</th><th>Contract</th><th>Usage</th><th>Channels</th><th>Start</th><th>End</th><th>Days remaining</th><th>Exclusive</th><th>Source</th><th>Confirmed</th></tr>
+</thead>
+<tbody>
+{{range .Terms}}<tr>
+<td>{{.Creator}}</td>
+<td>{{.Asset}}</td>
+<td>{{.Contract}}</td>
+<td>{{.UsageType}}</td>
+<td>{{.Channels}}</td>
+<td>{{.Start}}</td>
+<td>{{.End}}</td>
+<td{{if .Expired}} class="expired"{{end}}>{{.DaysRemaining}}</td>
+<td>{{.Exclusive}}</td>
+<td><blockquote>{{.SourceQuote}}</blockquote>Page {{.SourcePage}}</td>
+<td>{{.Confirmed}}</td>
+</tr>
+{{end}}</tbody>
+</table>
+{{else}}
+<p>No rights terms recorded.</p>
+{{end}}
+</body>
+</html>

@@ -31,6 +31,7 @@ type Config struct {
 
 	FFmpegPath      string `envconfig:"FFMPEG_PATH" default:"ffmpeg"`
 	ChromePath      string `envconfig:"CHROME_PATH"`
+	ChromeNoSandbox bool   `envconfig:"CHROME_NO_SANDBOX" default:"false"`
 	HashMaxDistance int    `envconfig:"HASH_MAX_DISTANCE" default:"10"`
 }
 
