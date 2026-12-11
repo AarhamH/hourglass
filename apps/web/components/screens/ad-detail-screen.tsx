@@ -7,6 +7,8 @@ import { PageHeader } from "@/components/common/page-header";
 import { SubmitButton } from "@/components/common/submit-button";
 import type { AdDetail } from "@/lib/data/ad-detail";
 import type { FormAction } from "@/lib/forms";
+import { Check } from "lucide-react";
+import { SECTION_ICONS } from "@/components/common/section-icons";
 
 const STATUS_OPTIONS = [
   { value: "active", label: "Active" },
@@ -27,6 +29,7 @@ export function AdDetailScreen({ detail, linkAction, unlinkAction, statusAction 
     <div className="flex flex-col gap-8">
       <PageHeader
         title={ad.name ?? "Untitled ad"}
+        icon={<SECTION_ICONS.ads />}
         eyebrow={`Ad ${ad.ad_id}${ad.partnership_handle ? ` · @${ad.partnership_handle}` : ""}`}
         actions={<AdRightsBadge status={detail.rightsStatus} />}
       />
@@ -36,6 +39,7 @@ export function AdDetailScreen({ detail, linkAction, unlinkAction, statusAction 
           <NativeSelect id="status" name="status" options={STATUS_OPTIONS} defaultValue={ad.status} />
         </FormField>
         <SubmitButton variant="outline" pendingLabel="Saving">
+          <Check aria-hidden />
           Update
         </SubmitButton>
       </form>

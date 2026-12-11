@@ -1,6 +1,7 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import type { RightsStatus } from "@hourglass/core";
 import Link from "next/link";
+import { PlanGate } from "@/components/common/plan-gate";
 import { SandMeter } from "@/components/dashboard/sand-meter";
 import { StatusBadge } from "@/components/dashboard/status-badge";
 import { formatDate, formatDaysLeft } from "@/lib/dashboard/format";
@@ -41,6 +42,25 @@ function renewableTermId(r: DashboardRow): string | null {
 /** TanStack types column ids as `string`; this keeps the lookup cast-free. */
 export function responsiveClass(columnId: string): string | undefined {
   return Object.entries(RESPONSIVE_COLUMN_CLASS).find(([id]) => id === columnId)?.[1];
+}
+
+/** Renew for expiring or expired terms: a link, or a disabled, paid-marked label on plans without renewals. */
+export function RenewAction({ termId }: { termId: string }) {
+  return (
+    <PlanGate feature="renewals">
+      {(locked) =>
+        locked ? (
+          <span aria-disabled="true" className="cursor-not-allowed text-sm font-medium text-muted-foreground/70">
+            Renew
+          </span>
+        ) : (
+          <Link href={routes.renewal(termId)} className="text-sm font-medium text-primary hover:underline">
+            Renew
+          </Link>
+        )
+      }
+    </PlanGate>
+  );
 }
 
 export const rightsColumns: (ColumnDef<DashboardRow> & { id: RightsColumnId })[] = [
@@ -116,11 +136,7 @@ export const rightsColumns: (ColumnDef<DashboardRow> & { id: RightsColumnId })[]
       return (
         <span className="flex items-center gap-3">
           <StatusBadge status={row.original.status} confirmed={row.original.confirmed} />
-          {termId ? (
-            <Link href={routes.renewal(termId)} className="text-sm font-medium text-primary hover:underline">
-              Renew
-            </Link>
-          ) : null}
+          {termId ? <RenewAction termId={termId} /> : null}
         </span>
       );
     },

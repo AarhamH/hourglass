@@ -1,8 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { Check, Minus } from "lucide-react";
-import { PLANS, type PlanId } from "@hourglass/core";
+import { FEATURE_KEYS, FEATURES, PLANS, type PlanId, planAllows } from "@hourglass/core";
 import { FormAlert } from "@/components/common/form-alert";
 import { stagger } from "@/components/common/motion";
 import { SubmitButton } from "@/components/common/submit-button";
@@ -10,6 +9,7 @@ import type { OrgPlan } from "@/lib/data/plan";
 import type { FormAction, FormStateAction } from "@/lib/forms";
 import { INITIAL_SETTINGS_STATE, type SettingsActionState } from "@/lib/settings/state";
 import { cn } from "@/lib/utils";
+import { Check, CreditCard, Gem, Minus } from "lucide-react";
 
 type PaidPlan = Exclude<PlanId, "free">;
 
@@ -37,7 +37,8 @@ export function PlanCards({ plan, assetCount, checkoutAction, portalAction }: Pl
   const [portal, portalFormAction] = useActionState(portalAction, INITIAL_SETTINGS_STATE);
   return (
     <section className="flex flex-col gap-4" aria-labelledby="plans-heading">
-      <h2 id="plans-heading" className="text-2xl">
+      <h2 id="plans-heading" className="flex items-center gap-2 text-2xl">
+        <Gem aria-hidden className="size-5 text-iris" />
         Plan
       </h2>
       <div className="grid items-stretch gap-4 md:grid-cols-3">
@@ -57,6 +58,7 @@ export function PlanCards({ plan, assetCount, checkoutAction, portalAction }: Pl
         <form action={portalFormAction} className="flex flex-col items-start gap-2">
           {portal.error ? <FormAlert>{portal.error}</FormAlert> : null}
           <SubmitButton variant="outline" pendingLabel="Opening">
+            <CreditCard aria-hidden />
             Manage billing
           </SubmitButton>
         </form>
@@ -84,8 +86,8 @@ function PlanCard({
   const features = [
     { label: def.assetLimit === null ? "Unlimited assets" : `Up to ${def.assetLimit} assets`, on: true },
     { label: "Expiry alerts and weekly digest", on: true },
-    { label: "Slack alerts", on: def.slack },
-    { label: "Renewal workflow", on: def.renewals },
+    // Every gated feature in the core registry, so a new or re-priced feature shows up here on its own.
+    ...FEATURE_KEYS.map((f) => ({ label: FEATURES[f].label, on: planAllows(id, f) })),
   ];
   return (
     <form

@@ -1,27 +1,36 @@
 "use client";
 
 import { useActionState } from "react";
-import { planAllows, type PlanId } from "@hourglass/core";
 import { FormAlert } from "@/components/common/form-alert";
 import { FormField } from "@/components/common/form-field";
+import { useFeature } from "@/components/common/plan-context";
+import { PlanGate } from "@/components/common/plan-gate";
 import { SubmitButton } from "@/components/common/submit-button";
 import { Input } from "@/components/ui/input";
 import type { FormStateAction } from "@/lib/forms";
 import { INITIAL_SETTINGS_STATE, type SettingsActionState } from "@/lib/settings/state";
+import { MessageSquare } from "lucide-react";
 
 export type SlackWebhookFormProps = {
-  plan: PlanId;
   initialUrl: string | null;
   action: FormStateAction<SettingsActionState>;
 };
 
 /** Slack incoming-webhook URL for expiry alerts. Leave blank to turn alerts off. */
-export function SlackWebhookForm({ plan, initialUrl, action }: SlackWebhookFormProps) {
+export function SlackWebhookForm({ initialUrl, action }: SlackWebhookFormProps) {
   const [state, formAction] = useActionState(action, INITIAL_SETTINGS_STATE);
-  const allowed = planAllows(plan, "slack");
+  const allowed = useFeature("slack");
   return (
     <form action={formAction} className="flex flex-col gap-3 surface p-5">
-      <FormField htmlFor="slackWebhookUrl" label="Slack webhook URL">
+      <FormField
+        htmlFor="slackWebhookUrl"
+        label={
+          <span className="flex items-center gap-2">
+            <MessageSquare aria-hidden className="size-4 text-iris" />
+            Slack webhook URL
+          </span>
+        }
+      >
         <Input
           id="slackWebhookUrl"
           name="slackWebhookUrl"
@@ -31,9 +40,7 @@ export function SlackWebhookForm({ plan, initialUrl, action }: SlackWebhookFormP
           disabled={!allowed}
         />
         <p className="text-xs text-muted-foreground">
-          {allowed
-            ? "Expired-and-running alerts are posted here. Leave blank to turn them off."
-            : "Slack alerts are available on the Growth and Agency plans. Upgrade to enable them."}
+          Expired-and-running alerts are posted here. Leave blank to turn them off.
         </p>
       </FormField>
       {state.error ? <FormAlert>{state.error}</FormAlert> : null}
@@ -43,9 +50,13 @@ export function SlackWebhookForm({ plan, initialUrl, action }: SlackWebhookFormP
         </p>
       ) : null}
       <div>
-        <SubmitButton pendingLabel="Saving" disabled={!allowed}>
-          Save
-        </SubmitButton>
+        <PlanGate feature="slack">
+          {(locked) => (
+            <SubmitButton pendingLabel="Saving" disabled={locked}>
+              Save
+            </SubmitButton>
+          )}
+        </PlanGate>
       </div>
     </form>
   );

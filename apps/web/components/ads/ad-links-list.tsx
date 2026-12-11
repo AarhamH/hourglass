@@ -14,6 +14,14 @@ import {
 } from "@/components/ui/dialog";
 import type { AdLink } from "@/lib/data/ad-detail";
 import type { FormAction } from "@/lib/forms";
+import { AtSign, Hand, Hash, Image, type LucideIcon, Unlink } from "lucide-react";
+
+const METHOD_ICON: Record<AdLink["method"], LucideIcon> = {
+  handle: AtSign,
+  ad_id: Hash,
+  creative_id: Image,
+  manual: Hand,
+};
 
 const METHOD_LABEL: Record<AdLink["method"], string> = {
   handle: "Handle",
@@ -21,6 +29,11 @@ const METHOD_LABEL: Record<AdLink["method"], string> = {
   creative_id: "Creative ID",
   manual: "Manual",
 };
+
+function MethodIcon({ method }: { method: AdLink["method"] }) {
+  const Icon = METHOD_ICON[method];
+  return <Icon aria-hidden className="size-3" />;
+}
 
 /** Assets an ad is linked to, with how each link was made and an unlink button that asks first. */
 export function AdLinksList({
@@ -39,9 +52,9 @@ export function AdLinksList({
         <li key={link.assetId} className="flex flex-wrap items-center justify-between gap-3 p-4">
           <div className="space-y-1">
             <p className="font-medium">{link.assetName}</p>
-            <p className="text-xs text-muted-foreground">
-              {link.creatorName ?? "No creator"} · {METHOD_LABEL[link.method]} · {Math.round(link.confidence * 100)}%
-              match · term ends {link.termEnd ?? "unknown"}
+            <p className="flex flex-wrap items-center gap-x-1 text-xs text-muted-foreground">
+              {link.creatorName ?? "No creator"} · <MethodIcon method={link.method} /> {METHOD_LABEL[link.method]} ·{" "}
+              {Math.round(link.confidence * 100)}% match · term ends {link.termEnd ?? "unknown"}
             </p>
           </div>
           <div className="flex items-center gap-3">
@@ -49,6 +62,7 @@ export function AdLinksList({
             <Dialog>
               <DialogTrigger asChild>
                 <Button variant="outline" size="sm">
+                  <Unlink aria-hidden />
                   Unlink
                 </Button>
               </DialogTrigger>

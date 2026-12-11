@@ -6,6 +6,7 @@ import {
   renewalEyebrow,
   renewalTitle,
 } from "@/components/renewals/renewal-body";
+import { RefreshCw } from "lucide-react";
 
 export type RenewalScreenProps = RenewalBodyProps;
 
@@ -14,6 +15,7 @@ export function RenewalScreen(props: RenewalScreenProps) {
     <div className="flex flex-col gap-8">
       <PageHeader
         title={renewalTitle(props.context)}
+        icon={<RefreshCw />}
         eyebrow={renewalEyebrow(props.context)}
         description={RENEWAL_DESCRIPTION}
       />
