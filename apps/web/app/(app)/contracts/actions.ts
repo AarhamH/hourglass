@@ -6,7 +6,7 @@ import { checkAssetLimit, countOrgAssets } from "@/lib/billing/limits";
 import { persistExtraction, supabaseExtractionDb } from "@/lib/contracts/persist-extraction";
 import { loadOrgPlan } from "@/lib/data/plan";
 import { CONTRACT_FILE_FIELD, validateContractFile } from "@/lib/contracts/validate-upload";
-import { getExtractor } from "@/lib/extraction";
+import { enqueueExtraction, extractionMode, getExtractor } from "@/lib/extraction";
 import { formFile } from "@/lib/forms";
 import { routes } from "@/lib/routes";
 import { getSession } from "@/lib/session";
@@ -49,6 +49,25 @@ export async function uploadContract(formData: FormData): Promise<void> {
   if (insErr) {
     await supabase.storage.from(STORAGE_BUCKET).remove([storagePath]);
     fail("Could not save contract.");
+  }
+
+  if (extractionMode() === "queue") {
+    // Known limitation: the limit is only pre-checked, so one contract can overflow the plan.
+    const session = { supabase, orgId };
+    const { plan } = await loadOrgPlan(session);
+    const limit = checkAssetLimit({ plan, currentCount: await countOrgAssets(session), adding: 1 });
+    if (!limit.ok) {
+      await supabase.from("contracts").delete().eq("id", contractId);
+      await supabase.storage.from(STORAGE_BUCKET).remove([storagePath]);
+      fail(limit.message);
+    }
+    try {
+      await enqueueExtraction(supabase, contractId);
+    } catch {
+      await supabase.from("contracts").update({ extraction_status: "failed" }).eq("id", contractId);
+      fail("Term extraction failed. The file was saved.");
+    }
+    redirect(routes.contractReview(contractId));
   }
 
   let limitMessage: string | null = null;
