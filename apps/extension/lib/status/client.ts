@@ -18,7 +18,7 @@ export function createHttpStatusClient(fetchImpl: typeof fetch = fetch): StatusC
       if (!res.ok) return { ok: false, reason: "network" };
       const parsed = statusResponseSchema.safeParse(await res.json());
       if (!parsed.success) return { ok: false, reason: "network" };
-      return { ok: true, statuses: parsed.data.statuses };
+      return { ok: true, statuses: parsed.data.statuses, orgName: parsed.data.orgName };
     } catch {
       return { ok: false, reason: "network" };
     }
@@ -27,6 +27,7 @@ export function createHttpStatusClient(fetchImpl: typeof fetch = fetch): StatusC
   return {
     async fetchStatuses(adIds) {
       const ids = [...new Set(adIds)];
+      if (ids.length === 0) return fetchBatch([]);
       const statuses: StatusMap = {};
       for (let i = 0; i < ids.length; i += MAX_BATCH) {
         const result = await fetchBatch(ids.slice(i, i + MAX_BATCH));
