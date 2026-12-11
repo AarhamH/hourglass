@@ -1,7 +1,8 @@
 import type { MetaSelectors } from "@hourglass/schema";
 import type { PageKind } from "../dom/scan";
 import type { Settings } from "../settings";
-import { createStatusOverlay, type StatusOverlayDeps } from "./status-overlay";
+import type { AdStatusEntry } from "../status/types";
+import { createStatusOverlay, type StatusOverlay, type StatusOverlayDeps } from "./status-overlay";
 
 export type ControllerDeps = {
   root: Document;
@@ -15,12 +16,17 @@ export type ControllerDeps = {
   watch: (target: Element, onChange: () => void) => () => void;
 };
 
-export function startStatusBadges(deps: ControllerDeps): { start: () => Promise<void> } {
+export function startStatusBadges(deps: ControllerDeps): {
+  start: () => Promise<void>;
+  statusFor: (adId: string) => AdStatusEntry | undefined;
+} {
+  let current: StatusOverlay | undefined;
   let stopWatching: (() => void) | undefined;
   let generation = 0;
 
   function clear(): void {
     generation++;
+    current = undefined;
     stopWatching?.();
     stopWatching = undefined;
     deps.unmountAll();
@@ -42,6 +48,7 @@ export function startStatusBadges(deps: ControllerDeps): { start: () => Promise<
       getStatuses: deps.getStatuses,
       mount: deps.mount,
     });
+    current = overlay;
     await overlay.refresh();
     const container =
       page === "adsManager"
@@ -56,5 +63,5 @@ export function startStatusBadges(deps: ControllerDeps): { start: () => Promise<
     else void start();
   });
 
-  return { start };
+  return { start, statusFor: (adId) => current?.statusFor(adId) };
 }
