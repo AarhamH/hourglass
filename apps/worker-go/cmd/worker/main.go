@@ -10,11 +10,15 @@ import (
 	"os/signal"
 	"syscall"
 
+	"github.com/anthropics/anthropic-sdk-go"
+	"github.com/anthropics/anthropic-sdk-go/option"
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"hourglass/worker/internal/config"
+	"hourglass/worker/internal/extract"
 	"hourglass/worker/internal/health"
 	"hourglass/worker/internal/queue"
+	"hourglass/worker/internal/storage"
 )
 
 func main() {
@@ -55,7 +59,16 @@ func run(ctx context.Context, lookup func(string) (string, bool), stderr io.Writ
 		ShutdownTimeout:   cfg.ShutdownTimeout,
 	}, log)
 	runner.OnPoll = mon.Polled
-	// handlers registered here via runner.Register
+	extractor, err := newExtractor(cfg)
+	if err != nil {
+		return err
+	}
+	runner.Register(extract.Queue, &extract.ExtractHandler{
+		Files:     storage.New(cfg.SupabaseURL, cfg.SupabaseServiceRoleKey, nil),
+		Extractor: extractor,
+		Store:     extract.NewPGStore(pool),
+		Log:       log,
+	})
 
 	healthErr := make(chan error, 1)
 	go func() { healthErr <- health.Serve(ctx, cfg.HealthAddr, mon.Handler()) }()
@@ -67,4 +80,11 @@ func run(ctx context.Context, lookup func(string) (string, bool), stderr io.Writ
 	}
 	log.Info("worker stopped")
 	return runErr
+}
+
+func newExtractor(cfg config.Config) (extract.Extractor, error) {
+	if cfg.Extractor == "anthropic" {
+		return extract.NewAnthropicExtractor(anthropic.NewClient(option.WithAPIKey(cfg.AnthropicKey)), cfg.AnthropicModel)
+	}
+	return extract.FixtureExtractor{}, nil
 }
