@@ -1,0 +1,30 @@
+body {
+  margin: 0;
+  font:
+    13px system-ui,
+    sans-serif;
+  color: #111;
+}
+.popup {
+  width: 260px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.popup h1 {
+  font-size: 15px;
+  margin: 0;
+}
+.popup p {
+  margin: 0;
+}
+.popup label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.hint {
+  color: #666;
+  font-size: 12px;
+}

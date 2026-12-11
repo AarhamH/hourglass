@@ -22,4 +22,5 @@ export const statusResponseSchema = z.object({
 
 export type StatusFailureReason = "unauthenticated" | "network";
 
-export type StatusResult = { ok: true; statuses: StatusMap } | { ok: false; reason: StatusFailureReason };
+export type StatusResult =
+  { ok: true; statuses: StatusMap; orgName?: string | null } | { ok: false; reason: StatusFailureReason };
