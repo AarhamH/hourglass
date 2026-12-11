@@ -2,16 +2,23 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { type JsonSchema, jsonSchemaToZod } from "json-schema-to-zod";
 
-const schemaPath = new URL("../schemas/rights-extraction.schema.json", import.meta.url);
-const outPath = new URL("../src/generated/rights-extraction.ts", import.meta.url);
+export type SchemaName = "rights-extraction" | "meta-selectors";
 
-export function generateSource(): string {
+const exportNames: Record<SchemaName, string> = {
+  "rights-extraction": "rightsExtractionGenerated",
+  "meta-selectors": "metaSelectorsGenerated",
+};
+
+export function generateSource(name: SchemaName = "rights-extraction"): string {
   // Our own checked-in schema file; the tests validate it against fixtures.
+  const schemaPath = new URL(`../schemas/${name}.schema.json`, import.meta.url);
   const schema = JSON.parse(readFileSync(schemaPath, "utf8")) as JsonSchema;
-  const body = jsonSchemaToZod(schema, { name: "rightsExtractionGenerated", module: "esm", type: false });
-  return `// GENERATED FILE, DO NOT EDIT.\n// Source: schemas/rights-extraction.schema.json. Run \`pnpm --filter @hourglass/schema generate\`.\n${body}\n`;
+  const body = jsonSchemaToZod(schema, { name: exportNames[name], module: "esm", type: false });
+  return `// GENERATED FILE, DO NOT EDIT.\n// Source: schemas/${name}.schema.json. Run \`pnpm --filter @hourglass/schema generate\`.\n${body}\n`;
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  writeFileSync(outPath, generateSource());
+  for (const name of Object.keys(exportNames) as SchemaName[]) {
+    writeFileSync(new URL(`../src/generated/${name}.ts`, import.meta.url), generateSource(name));
+  }
 }
